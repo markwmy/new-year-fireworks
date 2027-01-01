@@ -696,12 +696,12 @@ async function resolveShortId(id){
     if (r.ok){
       const j = await r.json();
       if (j && (j.msg || j.to || j.from)){
-        return {
+        return sanitizeCfg({
           to: (j.to || "").trim() || DEFAULTS.to,
           msg: (j.msg || "").trim() || DEFAULTS.msg,
           from: (j.from || "").trim() || DEFAULTS.from,
           fest: (j.fest || "").trim() || ""
-        };
+        });
       }
     }
   }catch(e){}
