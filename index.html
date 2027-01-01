@@ -605,9 +605,11 @@ const matchTemplate = msg => TEMPLATES.findIndex(t => t.msg === msg);
 function buildLocalLink(cfg){
   const base = location.origin + location.pathname;
   const parts = [];
-  if (typeof APP_MODE !== "undefined" && APP_MODE === "theme" && THEME && THEME.id !== "newyear") parts.push("f=" + THEME.id);
-  if (matchTemplate(cfg.msg) >= 0) parts.push("t=" + matchTemplate(cfg.msg));
-  else if (cfg.msg !== DEFAULTS.msg) parts.push("m=" + packText(cfg.msg));
+  /* 节日主题：链接参数固定带节日的英文 id（含元旦 f=newyear），默认文案不再追加数字模板参数 t=0 */
+  if (typeof APP_MODE !== "undefined" && APP_MODE === "theme" && THEME && THEME.id) parts.push("f=" + THEME.id);
+  const ti = matchTemplate(cfg.msg);
+  if (ti > 0) parts.push("t=" + ti);
+  else if (ti < 0 && cfg.msg !== DEFAULTS.msg) parts.push("m=" + packText(cfg.msg));
   if (cfg.to !== DEFAULTS.to) parts.push("to=" + encodeURIComponent(cfg.to));
   if (cfg.from !== DEFAULTS.from) parts.push("from=" + encodeURIComponent(cfg.from));
   return base + (parts.length ? "?" + parts.join("&") : "");
@@ -649,7 +651,7 @@ async function buildShareLink(cfg){
     });
     if (r.ok){
       const j = await r.json();
-      if (j && j.id) return { url: location.origin + "/?k=" + j.id + (APP_MODE === "theme" && THEME.id !== "newyear" ? "&f=" + THEME.id : ""), kind: "short" };
+      if (j && j.id) return { url: location.origin + "/?k=" + j.id + (APP_MODE === "theme" && THEME && THEME.id ? "&f=" + THEME.id : ""), kind: "short" };
     }
   }catch(e){}
   return { url: local, kind: "local" };
