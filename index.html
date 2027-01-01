@@ -651,7 +651,7 @@ async function buildShareLink(cfg){
     });
     if (r.ok){
       const j = await r.json();
-      if (j && j.id) return { url: location.origin + "/?k=" + j.id + (APP_MODE === "theme" && THEME && THEME.id ? "&f=" + THEME.id : ""), kind: "short" };
+      if (j && j.id) return { url: location.origin + location.pathname + "?k=" + j.id + (APP_MODE === "theme" && THEME && THEME.id ? "&f=" + THEME.id : ""), kind: "short" };
     }
   }catch(e){}
   return { url: local, kind: "local" };
