@@ -153,10 +153,9 @@
     max-height:12em;overflow:auto;scrollbar-width:none;
   }
   .msg::-webkit-scrollbar{display:none}
-  .sign-wrap{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;gap:0;margin-top:22px;padding-right:4px}
-  .sign{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(13.5px,3.4vw,15px);color:var(--ink-soft);letter-spacing:.14em;padding-bottom:4px}
+  .sign-wrap{position:relative;display:flex;align-items:flex-end;justify-content:flex-end;margin-top:22px;padding-right:4px}
   .seal{
-    position:relative;z-index:2;flex:0 0 auto;width:54px;height:54px;border-radius:5px;margin-left:-34px;margin-bottom:-6px;
+    position:relative;z-index:2;flex:0 0 auto;width:54px;height:54px;border-radius:5px;
     background:linear-gradient(150deg,#b7291d,#8f1a12);opacity:.94;
     box-shadow:0 3px 10px rgba(140,30,22,.35), inset 0 0 0 2px rgba(255,235,220,.55), inset 0 0 12px rgba(90,10,6,.5);
     transform:rotate(-5deg);display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -390,7 +389,6 @@
     <p class="msg" id="msgText">新的一年，天天开心，平安顺遂！</p>
 
     <div class="sign-wrap">
-      <div class="sign"><span id="fromName">马鑫鑫</span></div>
       <div class="seal" aria-hidden="true"><b id="sealText">马鑫鑫</b></div>
     </div>
 
@@ -598,7 +596,8 @@ function renderConfig(cfg, opts){
   CFG = cfg;
   $("#toName").textContent = cfg.to;
   $("#msgText").textContent = cfg.msg;
-  $("#fromName").textContent = cfg.from;
+  const fromEl = $("#fromName");
+  if (fromEl) fromEl.textContent = cfg.from;
   const sealChars = [...cfg.from].slice(0, 3).join("");
   $("#sealText").textContent = sealChars || "福";
   $(".seal").style.setProperty("--seal-fs", (sealChars.length >= 3 ? 12 : sealChars.length === 2 ? 15 : 17) + "px");
@@ -691,7 +690,7 @@ const Fx = {
     for (let i = 0; i < fade; i++) d[len - 1 - i] *= i / fade;
     return buf;
   },
-  /* 一声饱满的烟花：脆响 + 低通扫频的“轰” + 胸口低频 + 尾音噼啪 */
+  /* 一声“pa——”的绽放：干脆的爆响 + 短促低频“砰” + 夜空余响 + 软尾音碎火花 */
   boom(vol, pan, bright){
     if (!this.on) return;
     const ctx = this.ensure(); if (!ctx) return;
@@ -700,88 +699,105 @@ const Fx = {
     const b = bright == null ? 1 : bright;
     const out = this.out(pan); if (!out) return;
 
-    // 1) 炸开瞬间的脆响
+    // 1) “pa”：纸壳炸开的一团中频噪声，几十毫秒内干脆地收住
     {
-      const n = ctx.createBufferSource(); n.buffer = this.noise(0.14);
-      const hp = ctx.createBiquadFilter(); hp.type = "highpass";
-      hp.frequency.value = 700 + 700 * b;
+      const dur = 0.11;
+      const n = ctx.createBufferSource(); n.buffer = this.noise(dur + 0.04);
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+      bp.frequency.setValueAtTime(1450 + 550 * b, t);
+      bp.frequency.exponentialRampToValueAtTime(520, t + 0.09);
+      bp.Q.value = 0.7;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 240;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(v * 0.4 * b, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09 + 0.03 * b);
-      n.connect(hp); hp.connect(g); g.connect(out);
-      n.start(t); n.stop(t + 0.16);
-    }
-    // 2) 主体：低通扫频的“轰——”
-    {
-      const dur = 0.75 + Math.random() * 0.35;
-      const n = ctx.createBufferSource(); n.buffer = this.noise(dur + 0.15);
-      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.7;
-      lp.frequency.setValueAtTime(2400 + 800 * b, t);
-      lp.frequency.exponentialRampToValueAtTime(180, t + 0.5);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(v * 0.68, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(v * 0.22, t + 0.2);
+      g.gain.exponentialRampToValueAtTime(v * 0.62, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(v * 0.15, t + 0.03);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      n.connect(lp); lp.connect(g); g.connect(out);
-      n.start(t); n.stop(t + dur + 0.05);
+      n.connect(bp); bp.connect(hp); hp.connect(g); g.connect(out);
+      n.start(t); n.stop(t + dur + 0.02);
     }
-    // 3) 胸口低频
+    // 2) “砰”：短促下潜的低频，给“pa”垫一点胸腔感，不拖不轰头
     {
       const o = ctx.createOscillator(); o.type = "sine";
-      const f0 = 86 + Math.random() * 22;
+      const f0 = 132 + Math.random() * 24;
       o.frequency.setValueAtTime(f0, t);
-      o.frequency.exponentialRampToValueAtTime(40, t + 0.42);
+      o.frequency.exponentialRampToValueAtTime(52, t + 0.22);
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(v * 0.46, t + 0.024);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      g.gain.exponentialRampToValueAtTime(v * 0.5, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.44);
       o.connect(g); g.connect(out);
-      o.start(t); o.stop(t + 0.64);
+      o.start(t); o.stop(t + 0.46);
     }
-    // 4) 尾音：零星噼啪
-    this.crackle(v * 0.55, pan, 0.95, 12, t + 0.18);
+    // 3) 余响：低通噪声由亮扫到暗，像声音在夜空里散开，轻轻一层
+    {
+      const dur = 0.62 + Math.random() * 0.2;
+      const n = ctx.createBufferSource(); n.buffer = this.noise(dur + 0.1);
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.6;
+      lp.frequency.setValueAtTime(1900, t + 0.01);
+      lp.frequency.exponentialRampToValueAtTime(260, t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v * 0.24, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      n.connect(lp); lp.connect(g); g.connect(out);
+      n.start(t); n.stop(t + dur + 0.06);
+    }
+    // 4) 尾音碎火花：细碎、偏软，不要金属般的脆点
+    this.crackle(v * 0.32, pan, 0.8, 9, t + 0.26);
   },
-  /* 升空“咻——”：柔和的气流上扬 + 若有若无的哨音（不刺耳） */
+  /* 升空“biu——”：音高由低到高上扬的口哨 + 轻轻一层上行气流 */
   whistle(pan, dur){
     if (!this.on) return;
     const ctx = this.ensure(); if (!ctx) return;
     const t = ctx.currentTime + 0.002;
-    const d = dur || (0.72 + Math.random() * 0.26);
+    const d = dur || (0.66 + Math.random() * 0.2);
     const out = this.out(pan); if (!out) return;
-    const f0 = 300 + Math.random() * 90;
+    const f0 = 520 + Math.random() * 120;
+    const f1 = 1500 + Math.random() * 450;
 
-    // 1) 气流：低 Q 带通噪声，从闷到亮平滑上扬
-    const n = ctx.createBufferSource(); n.buffer = this.noise(d + 0.12);
-    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.85;
-    bp.frequency.setValueAtTime(f0, t);
-    bp.frequency.exponentialRampToValueAtTime(f0 * 5.2, t + d);
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 5200;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.028, t + d * 0.28);
-    g.gain.exponentialRampToValueAtTime(0.05, t + d * 0.86);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.06);
-    n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(out);
-    n.start(t); n.stop(t + d + 0.1);
-
-    // 2) 哨音：很轻的正弦滑音，带一点颤音，只当“线”不抢戏
+    // 1) 口哨主体：正弦滑音上扬，带一点颤音，收尾干脆，听起来是“biu”
     const o = ctx.createOscillator(); o.type = "sine";
-    o.frequency.setValueAtTime(f0 * 1.9, t);
-    o.frequency.exponentialRampToValueAtTime(f0 * 3.6, t + d);
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 19 + Math.random() * 5;
-    const lg = ctx.createGain(); lg.gain.value = 14;
-    lfo.connect(lg); lg.connect(o.frequency);
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f0 * 1.4, t + d * 0.38);
+    o.frequency.exponentialRampToValueAtTime(f1, t + d - 0.02);
+    const o2 = ctx.createOscillator(); o2.type = "triangle";
+    o2.frequency.setValueAtTime(f0 * 2, t);
+    o2.frequency.exponentialRampToValueAtTime(f0 * 2.8, t + d * 0.38);
+    o2.frequency.exponentialRampToValueAtTime(f1 * 2, t + d - 0.02);
+    const vib = ctx.createOscillator(); vib.frequency.value = 25 + Math.random() * 7;
+    const vg = ctx.createGain(); vg.gain.value = 10 + Math.random() * 6;
+    vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
     const og = ctx.createGain();
     og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.0045, t + d * 0.7);
+    og.gain.exponentialRampToValueAtTime(0.085, t + 0.055);
+    og.gain.setValueAtTime(0.078, t + d * 0.82);
     og.gain.exponentialRampToValueAtTime(0.0001, t + d);
     o.connect(og); og.connect(out);
-    o.start(t); o.stop(t + d + 0.03);
-    lfo.start(t); lfo.stop(t + d + 0.03);
+    const og2 = ctx.createGain();
+    og2.gain.setValueAtTime(0.0001, t);
+    og2.gain.exponentialRampToValueAtTime(0.022, t + 0.06);
+    og2.gain.setValueAtTime(0.018, t + d * 0.8);
+    og2.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o2.connect(og2); og2.connect(out);
+    o.start(t); o.stop(t + d + 0.02);
+    o2.start(t); o2.stop(t + d + 0.02);
+    vib.start(t); vib.stop(t + d + 0.02);
+
+    // 2) 气流：窄带噪声跟着音高一起上行，只留一点“嗖”的质感
+    const n = ctx.createBufferSource(); n.buffer = this.noise(d + 0.08);
+    const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 3.2;
+    bp.frequency.setValueAtTime(f0 * 2.2, t);
+    bp.frequency.exponentialRampToValueAtTime(f1 * 1.7, t + d - 0.02);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.02, t + 0.07);
+    ng.gain.setValueAtTime(0.024, t + d * 0.85);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.02);
+    n.connect(bp); bp.connect(ng); ng.connect(out);
+    n.start(t); n.stop(t + d + 0.08);
   },
-  /* 噼啪：一串随机的高频碎响 */
+  /* 噼啪：一串随机的高频碎响（柔化：低 Q、稍长衰减，避免金属“叮”感） */
   crackle(vol, pan, dur, count, at){
     if (!this.on) return;
     const ctx = this.ensure(); if (!ctx) return;
@@ -793,16 +809,16 @@ const Fx = {
     for (let i = 0; i < num; i++){
       const t = t0 + Math.pow(Math.random(), 0.85) * span;
       const src = ctx.createBufferSource();
-      src.buffer = this.noise(0.04);
+      src.buffer = this.noise(0.06);
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass";
-      bp.frequency.value = 1700 + Math.random() * 3300;
-      bp.Q.value = 1.2 + Math.random() * 1.8;
+      bp.frequency.value = 1100 + Math.random() * 2200;
+      bp.Q.value = 0.6 + Math.random() * 0.7;
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(v * (0.06 + Math.random() * 0.12), t + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03 + Math.random() * 0.045);
+      g.gain.exponentialRampToValueAtTime(v * (0.05 + Math.random() * 0.08), t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045 + Math.random() * 0.05);
       src.connect(bp); bp.connect(g); g.connect(out);
-      src.start(t); src.stop(t + 0.07);
+      src.start(t); src.stop(t + 0.1);
     }
   },
   /* 仙女棒点燃的“呲” */
@@ -1103,7 +1119,7 @@ const FW = (function(){
       g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
       g.fillText(text, off.width / 2, off.height / 2);
       const data = g.getImageData(0, 0, off.width, off.height).data;
-      const step = Math.max(2, Math.round(fs / 30));
+      const step = Math.max(2, Math.round(fs / 44));
       const pts = [];
       for (let y = 0; y < off.height; y += step){
         for (let x = 0; x < off.width; x += step){
@@ -1115,21 +1131,23 @@ const FW = (function(){
         const j = (Math.random() * (i + 1)) | 0;
         const t = pts[i]; pts[i] = pts[j]; pts[j] = t;
       }
+      // 笔画点要够密才认得出字：按墨迹点数取 72%，上限 2400 点；点径缩小、不加大光晕
       const total = pts.length;
-      const cap = fs < 80 ? 380 : (fs < 110 ? 640 : 880);
-      const want = Math.min(total, Math.max(300, Math.min(cap, Math.round(total * 0.42))));
+      const want = Math.min(total, Math.max(450, Math.min(2400, Math.round(total * 0.72))));
+      const rBase = Math.max(0.7, Math.min(1.55, fs / 110));
       const palette = PALETTE[0];
       const pick = pts.slice(0, want);
       pick.forEach(p => {
         const ang = Math.random() * 6.283, sp = 1.3 + Math.random() * 2.2;
+        const x0 = cx + Math.cos(ang) * 26, y0 = cy + Math.sin(ang) * 26;
         glyphs.push({
-          x: cx + Math.cos(ang) * 26, y: cy + Math.sin(ang) * 26,
+          x: x0, y: y0, px: x0, py: y0,
           vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
-          tx: p[0] + (Math.random() - 0.5) * step * 0.45,
-          ty: p[1] + (Math.random() - 0.5) * step * 0.45,
-          hold: 96 + Math.random() * 26, age: 0, phase: 0,
-          life: 1, r: 1.2 + Math.random() * 1.5,
-          color: Math.random() < 0.74 ? "#fffaea" : palette[1],
+          tx: p[0] + (Math.random() - 0.5) * step * 0.4,
+          ty: p[1] + (Math.random() - 0.5) * step * 0.4,
+          hold: 150 + Math.random() * 40, age: 0, phase: 0,
+          life: 1, r: rBase * (0.75 + Math.random() * 0.55),
+          color: Math.random() < 0.8 ? "#fff8e4" : palette[1],
           ph: Math.random() * 6.283
         });
       });
@@ -1397,37 +1415,6 @@ const FW = (function(){
     }
     ctx.globalAlpha = 1;
 
-    for (let i = glyphs.length - 1; i >= 0; i--){
-      const g = glyphs[i];
-      g.age += dt; g.ph += 0.3 * dt;
-      if (g.phase === 0){
-        const k = 0.125;
-        g.vx += (g.tx - g.x) * k * dt;
-        g.vy += (g.ty - g.y) * k * dt;
-        g.vx *= Math.pow(0.79, dt);
-        g.vy *= Math.pow(0.79, dt);
-        g.x += g.vx * dt; g.y += g.vy * dt;
-        if (g.age > g.hold){ g.phase = 1; g.age = 0; }
-      } else {
-        if (g.age < 1){
-          const ang = Math.random() * 6.283, sp = 1.4 + Math.random() * 2.4;
-          g.vx = Math.cos(ang) * sp; g.vy = Math.sin(ang) * sp - 0.6;
-        }
-        g.vy += 0.05 * dt;
-        g.vx *= Math.pow(0.985, dt);
-        g.x += g.vx * dt; g.y += g.vy * dt;
-        g.life -= 0.011 * dt;
-      }
-      if (g.life <= 0 || g.y > H + 60){ glyphs.splice(i, 1); continue; }
-      const a = Math.max(0, Math.min(1, g.life)) * (g.phase === 1 ? 1 : 0.92);
-      ctx.globalAlpha = a;
-      ctx.fillStyle = g.color;
-      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 6.283); ctx.fill();
-      ctx.globalAlpha = a * 0.26;
-      ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 3.2, 0, 6.283); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
     for (let i = lanterns.length - 1; i >= 0; i--){
       const L = lanterns[i];
       L.ph += 0.02 * dt;
@@ -1444,6 +1431,49 @@ const FW = (function(){
     tctx.globalCompositeOperation = "source-over";
     if (lanterns.length) drawLanterns(tctx);
     tctx.globalCompositeOperation = "lighter";
+    /* 文字烟花画在每帧清空的顶层画布上：没有拖尾残影堆叠，光点干净、字才看得清 */
+    for (let i = glyphs.length - 1; i >= 0; i--){
+      const g = glyphs[i];
+      g.px = g.x; g.py = g.y;
+      g.age += dt; g.ph += 0.3 * dt;
+      if (g.phase === 0){
+        const k = 0.2;
+        g.vx += (g.tx - g.x) * k * dt;
+        g.vy += (g.ty - g.y) * k * dt;
+        g.vx *= Math.pow(0.76, dt);
+        g.vy *= Math.pow(0.76, dt);
+        g.x += g.vx * dt; g.y += g.vy * dt;
+        if (g.age > g.hold){ g.phase = 1; g.age = 0; }
+      } else {
+        if (g.age < 1){
+          const ang = Math.random() * 6.283, sp = 1.4 + Math.random() * 2.4;
+          g.vx = Math.cos(ang) * sp; g.vy = Math.sin(ang) * sp - 0.6;
+        }
+        g.vy += 0.05 * dt;
+        g.vx *= Math.pow(0.985, dt);
+        g.x += g.vx * dt; g.y += g.vy * dt;
+        g.life -= 0.011 * dt;
+      }
+      if (g.life <= 0 || g.y > H + 60){ glyphs.splice(i, 1); continue; }
+      const a = Math.max(0, Math.min(1, g.life));
+      if (g.phase === 0){
+        // 飞向笔画时拖一条极淡的尾线，成型后只剩干净光点
+        tctx.globalAlpha = a * 0.2;
+        tctx.strokeStyle = g.color;
+        tctx.lineWidth = g.r;
+        tctx.lineCap = "round";
+        tctx.beginPath(); tctx.moveTo(g.px, g.py); tctx.lineTo(g.x, g.y); tctx.stroke();
+      }
+      const tw = 0.86 + 0.14 * Math.sin(g.ph * 1.7 + g.ph);
+      tctx.globalAlpha = a * (g.phase === 1 ? Math.max(0.6, tw) : 0.98);
+      tctx.fillStyle = g.color;
+      tctx.beginPath(); tctx.arc(g.x, g.y, g.r, 0, 6.283); tctx.fill();
+      if (g.phase === 0){
+        tctx.globalAlpha = a * 0.1;
+        tctx.beginPath(); tctx.arc(g.x, g.y, g.r * 2, 0, 6.283); tctx.fill();
+      }
+    }
+    tctx.globalAlpha = 1;
     for (let i = tipSparks.length - 1; i >= 0; i--){
       const p = tipSparks[i];
       p.px = p.x; p.py = p.y;
@@ -2038,18 +2068,13 @@ async function buildPoster(){
   let ly = py + 396;
   for (const ln of lines.slice(0, 6)){ g.fillText(ln, left, ly); ly += 68; }
 
-  /* 落款：名字用楷体写；印章（楷体）斜盖在名字上，章内字按字数缩放不越框 */
-  const signY = py + ph - 126;
-  const nameRight = px + pw - 136;
-  g.textAlign = "right";
-  g.fillStyle = "#4a3626";
-  g.font = '400 38px "Kaiti SC","STKaiti","KaiTi","BiauKai","Noto Serif SC",serif';
-  g.fillText(CFG.from, nameRight, signY);
-
+  /* 落款：不写名字文字，只留一枚楷体名字的朱红印章 */
   const sealChars = [...CFG.from].slice(0, 3);
   const sealSize = 100;
+  const sealX = px + pw - 140;
+  const sealY = py + ph - 150;
   g.save();
-  g.translate(nameRight, signY - 24);
+  g.translate(sealX, sealY);
   g.rotate(-5 * Math.PI / 180);
   g.globalAlpha = 0.93;
   g.fillStyle = "#a8231a";
