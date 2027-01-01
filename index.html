@@ -50,7 +50,7 @@
   html,body{height:100%;margin:0}
   body{
     font-family:var(--sans);color:#eae6dc;overflow:hidden;
-    background:radial-gradient(120% 80% at 50% 108%, #131a33 0%, #0a0e1e 46%, #04060e 100%), #04060e;
+    background:var(--sky-bg, radial-gradient(120% 80% at 50% 108%, #131a33 0%, #0a0e1e 46%, #04060e 100%)), #04060e;
     touch-action:manipulation;
   }
 
@@ -119,7 +119,7 @@
     background:
       radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), transparent 60%),
       repeating-linear-gradient(0deg, rgba(150,110,60,.045) 0 1px, transparent 1px 3px),
-      linear-gradient(158deg,#fdf7ea 0%,#f8eed8 52%,#f1e0c1 100%);
+      linear-gradient(158deg,var(--p1,#fdf7ea) 0%,var(--p2,#f8eed8) 52%,var(--p3,#f1e0c1) 100%);
     box-shadow:0 40px 90px -38px rgba(0,0,0,.95), 0 0 0 1px rgba(140,105,60,.35), 0 2px 0 rgba(255,255,255,.6) inset;
     opacity:0;transform:translateY(30px) scale(.965);
     transition:opacity 1s cubic-bezier(.16,.9,.24,1), transform 1.1s cubic-bezier(.16,.9,.24,1);
@@ -135,20 +135,20 @@
 
   .cloud{width:60%;max-width:200px;margin:0 auto 10px;display:block;opacity:.55}
   .cloud path{stroke:var(--gold);fill:none;stroke-width:1.1}
-  .eyebrow{margin:0;text-align:center;font-family:var(--serif);font-size:11.5px;letter-spacing:.42em;text-indent:.42em;color:rgba(120,88,44,.8)}
+  .eyebrow{margin:0;text-align:center;font-family:var(--serif);font-size:11.5px;letter-spacing:.42em;text-indent:.42em;color:var(--eyebrow-c,rgba(120,88,44,.8))}
   h1{
     font-family:var(--serif);font-weight:900;margin:12px 0 0;text-align:center;
     font-size:clamp(38px,10.4vw,56px);line-height:1.14;letter-spacing:.14em;text-indent:.14em;
     color:var(--red);text-shadow:0 1px 0 rgba(255,255,255,.7), 0 6px 18px rgba(150,40,30,.16);
   }
   .divider{display:flex;align-items:center;justify-content:center;gap:9px;margin:18px 0 22px}
-  .divider i{height:1px;width:min(74px,17vw);background:linear-gradient(90deg,transparent,rgba(160,120,66,.55),transparent)}
-  .divider span{font-size:10px;color:rgba(160,120,66,.9);letter-spacing:.1em}
+  .divider i{height:1px;width:min(74px,17vw);background:linear-gradient(90deg,transparent,var(--line-c,rgba(160,120,66,.55)),transparent)}
+  .divider span{font-size:10px;color:var(--mark-c,rgba(160,120,66,.9));letter-spacing:.1em}
   .to{font-family:var(--serif);font-size:clamp(15px,4.1vw,17px);color:var(--ink);margin:0 0 14px;letter-spacing:.06em}
-  .to b{font-weight:600;border-bottom:1px solid rgba(160,120,66,.4);padding-bottom:1px}
+  .to b{font-weight:600;border-bottom:1px solid var(--line-c2,rgba(160,120,66,.4));padding-bottom:1px}
   .msg{
     font-family:var(--serif);font-weight:400;font-size:clamp(16.5px,4.3vw,19.5px);
-    line-height:2.05;letter-spacing:.05em;color:#3d2c1d;margin:0;
+    line-height:2.05;letter-spacing:.05em;color:var(--msg-c,#3d2c1d);margin:0;
     text-align:justify;text-justify:inter-ideograph;text-wrap:pretty;
     max-height:12em;overflow:auto;scrollbar-width:none;
   }
@@ -217,7 +217,7 @@
     position:fixed;z-index:12;left:50%;transform:translateX(-50%);
     bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));
     display:flex;align-items:center;gap:3px;padding:6px;border-radius:999px;
-    background:rgba(16,18,32,.68);border:1px solid rgba(217,176,106,.26);
+    background:var(--bar-bg,rgba(16,18,32,.68));border:1px solid var(--bar-line,rgba(217,176,106,.26));
     backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);
     box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
     opacity:0;transform:translate(-50%,16px);transition:.6s cubic-bezier(.16,.9,.24,1);
@@ -227,15 +227,15 @@
     display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     flex:0 0 auto;min-width:44px;padding:8px 9px;border-radius:999px;border:0;white-space:nowrap;
     font-family:var(--sans);font-size:11px;letter-spacing:.04em;
-    color:rgba(244,236,220,.82);background:transparent;cursor:pointer;transition:.2s ease;
+    color:var(--bar-fg,rgba(244,236,220,.82));background:transparent;cursor:pointer;transition:.2s ease;
   }
-  .tb:hover{background:rgba(217,176,106,.16);color:#fff6e6}
-  .tb:active{transform:scale(.94);background:rgba(217,176,106,.26)}
+  .tb:hover{background:var(--bar-hi,rgba(217,176,106,.16));color:#fff6e6}
+  .tb:active{transform:scale(.94);background:var(--bar-hi,rgba(217,176,106,.26))}
   .tb svg{width:16px;height:16px;opacity:.9}
-  .tb.primary{background:rgba(217,176,106,.92);color:#231a10}
-  .tb.primary:hover{background:#eccb8d}
-  .tb.on{color:#ffe1a8}
-  .tb.on svg{filter:drop-shadow(0 0 6px rgba(255,200,120,.9))}
+  .tb.primary{background:var(--bar-primary,rgba(217,176,106,.92));color:var(--bar-primary-fg,#231a10)}
+  .tb.primary:hover{filter:brightness(1.08)}
+  .tb.on{color:var(--bar-on,#ffe1a8)}
+  .tb.on svg{filter:drop-shadow(0 0 6px var(--bar-on-glow,rgba(255,200,120,.9)))}
 
   .sheet-mask{
     position:fixed;inset:0;z-index:30;background:rgba(3,5,12,.6);
@@ -305,8 +305,8 @@
 
   .ripple{
     position:fixed;z-index:9;pointer-events:none;border-radius:50%;
-    border:1px solid rgba(255,214,150,.75);
-    box-shadow:0 0 18px rgba(255,190,110,.55), inset 0 0 14px rgba(255,200,130,.35);
+    border:1px solid var(--rip-c,rgba(255,214,150,.75));
+    box-shadow:0 0 18px var(--rip-glow,rgba(255,190,110,.55)), inset 0 0 14px rgba(255,200,130,.35);
     animation:rip .55s ease-out forwards;
   }
   @keyframes rip{
@@ -323,6 +323,89 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+
+  /* ================= 节日主题系统 ================= */
+  #fx2{position:fixed;inset:0;width:100%;height:100%;display:none;z-index:2;pointer-events:none}
+  body[data-scene="themed"] #fx2{display:block}
+  body[data-scene="themed"] #fw, body[data-scene="themed"] #fwTop,
+  body[data-scene="themed"] .moon, body[data-scene="themed"] .lantern,
+  body[data-scene="themed"] .hills, body[data-scene="themed"] .sky-glow{display:none !important}
+
+  .festbar{
+    position:fixed;z-index:14;top:max(12px,calc(env(safe-area-inset-top) + 8px));left:50%;
+    transform:translate(-50%,-10px);opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:9px;padding:5px 6px 5px 14px;border-radius:999px;
+    background:rgba(10,12,24,.62);border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%);
+    color:rgba(255,246,230,.92);font-size:12px;letter-spacing:.08em;white-space:nowrap;font-family:var(--sans);
+    transition:.5s cubic-bezier(.16,.9,.24,1);box-shadow:0 10px 28px -16px rgba(0,0,0,.85);
+  }
+  .festbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .festbar .fb-dot{width:6px;height:6px;border-radius:50%;background:var(--fb-dot,#ffcf6b);box-shadow:0 0 10px var(--fb-dot,#ffcf6b)}
+  .festbar button{
+    border:0;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.13);
+    color:#fff7e6;font-size:11px;letter-spacing:.06em;cursor:pointer;font-family:var(--sans);transition:.2s;
+  }
+  .festbar button:hover{background:rgba(255,255,255,.24)}
+  .festbar button:active{transform:scale(.95)}
+
+  .hub{display:none}
+  body.hub-mode{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+    background:radial-gradient(120% 70% at 50% 0%, #1a2138 0%, #0a0d1a 46%, #04060e 100%) fixed, #04060e}
+  body.hub-mode .stage, body.hub-mode .toolbar, body.hub-mode .intro, body.hub-mode .moon,
+  body.hub-mode .lantern, body.hub-mode .hills, body.hub-mode .sky-glow, body.hub-mode #fw,
+  body.hub-mode #fwTop, body.hub-mode #fx2, body.hub-mode .festbar, body.hub-mode .sheet,
+  body.hub-mode .sheet-mask, body.hub-mode .wish{display:none !important}
+  body.hub-mode .hub{display:block}
+  .hub{position:relative;z-index:5;min-height:100vh;padding:clamp(34px,6vw,62px) 18px 46px;max-width:1180px;margin:0 auto}
+  .hub-head{text-align:center;margin-bottom:clamp(22px,4vw,36px)}
+  .hub-kicker{margin:0;font-family:var(--serif);font-size:12px;letter-spacing:.46em;text-indent:.46em;color:rgba(232,200,140,.74)}
+  .hub-title{margin:14px 0 10px;font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.2vw,54px);
+    letter-spacing:.22em;text-indent:.22em;color:#f7e8c8;text-shadow:0 10px 36px rgba(240,180,100,.2)}
+  .hub-sub{margin:0 auto;max-width:620px;font-size:13px;line-height:1.95;letter-spacing:.05em;color:rgba(236,228,210,.64)}
+  .hub-actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .hub-actions .btn{flex:0 0 auto;padding:10px 20px;border-radius:999px;font-size:12.5px;cursor:pointer}
+  .hub-actions .btn.ghost{background:rgba(255,255,255,.08);color:rgba(246,236,220,.86);border:1px solid rgba(255,255,255,.14)}
+  .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:clamp(12px,1.8vw,20px)}
+  .fcard{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid rgba(255,255,255,.13);
+    border-radius:18px;overflow:hidden;cursor:pointer;background:linear-gradient(165deg,var(--c1),var(--c2) 58%,var(--c3));
+    color:#fff;font-family:var(--sans);box-shadow:0 20px 44px -26px rgba(0,0,0,.9);
+    transition:transform .35s cubic-bezier(.16,.9,.24,1), box-shadow .35s, border-color .35s}
+  .fcard:hover{transform:translateY(-5px);border-color:rgba(255,235,190,.5);
+    box-shadow:0 28px 54px -24px rgba(0,0,0,.95), 0 0 36px -12px var(--c-accent,rgba(255,210,130,.45))}
+  .fcard:active{transform:scale(.98)}
+  .fcard-art{position:relative;height:clamp(118px,15vw,152px);overflow:hidden}
+  .fcard-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,var(--c2) 100%);opacity:.9;pointer-events:none}
+  .fcard-art svg{width:100%;height:100%;display:block}
+  .fcard-body{padding:2px 16px 15px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .fcard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.1em;color:rgba(255,246,228,.8);white-space:nowrap}
+  .fcard-date{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.04em;white-space:nowrap}
+  .fcard-lunar{display:inline-block;align-self:flex-start;margin-top:1px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.13);font-size:10px;letter-spacing:.08em;white-space:nowrap}
+  .fcard-badge{margin-left:auto;flex:0 0 auto;padding:2px 8px;border-radius:999px;font-size:10px;letter-spacing:.02em;white-space:nowrap;
+    background:var(--c-accent,rgba(255,210,130,.92));color:#241505;font-weight:600}
+  .fcard-badge.ghost{background:rgba(255,255,255,.13);color:rgba(255,246,228,.82);font-weight:400}
+  .fcard h3{margin:4px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(19px,2vw,23px);letter-spacing:.12em;color:#fff}
+  .fcard p{margin:0;font-size:12px;line-height:1.7;color:rgba(255,248,236,.72);letter-spacing:.04em}
+  .fcard-go{margin-top:auto;padding-top:10px;font-size:11px;letter-spacing:.14em;color:rgba(255,246,228,.92);display:flex;align-items:center;gap:6px}
+  .fcard-go::after{content:"→";transition:transform .3s}
+  .fcard:hover .fcard-go::after{transform:translateX(4px)}
+  .hub-foot{margin-top:28px;text-align:center;font-size:11px;letter-spacing:.08em;line-height:1.95;color:rgba(232,226,210,.4)}
+  @media (max-width:560px){
+    .hub{padding:26px 13px 40px}
+    .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .fcard{border-radius:14px}
+    .fcard-art{height:96px}
+    .fcard-body{padding:2px 11px 11px;gap:3px}
+    .fcard h3{font-size:17px;letter-spacing:.08em}
+    .fcard p{font-size:10.5px;line-height:1.55}
+    .fcard-meta{font-size:10px;gap:5px}
+    .fcard-date{font-size:11px}
+    .fcard-lunar{display:none}
+    .fcard-badge{font-size:9px;padding:1px 6px}
+    .fcard-go{padding-top:6px;font-size:10px}
+    .hub-sub{font-size:12px}
+  }
+  body.hub-mode .sheet, body.hub-mode .sheet-mask, body.hub-mode .wish{display:none}
   @media (max-width:520px){
     .lantern{width:40px}
     .lantern .body{width:40px;height:46px}
@@ -343,6 +426,7 @@
 <div class="sky-glow" aria-hidden="true"></div>
 <canvas id="fw" aria-label="夜空，轻触放烟花"></canvas>
 <canvas id="fwTop" aria-hidden="true"></canvas>
+<canvas id="fx2" aria-hidden="true"></canvas>
 
 <div class="lantern l" aria-hidden="true">
   <div class="cord"></div>
@@ -370,6 +454,12 @@
     <path fill="url(#h1)" d="M0,220 C120,190 190,150 280,168 C360,184 400,140 470,152 C560,168 600,120 700,140 C790,158 830,110 920,132 C1010,154 1060,120 1140,150 C1230,184 1320,170 1440,196 L1440,340 L0,340 Z"/>
     <path fill="url(#h2)" d="M0,272 C140,250 210,214 300,232 C390,250 440,206 520,222 C610,240 660,196 760,218 C850,238 900,200 990,224 C1080,248 1140,214 1230,238 C1320,262 1390,248 1440,258 L1440,340 L0,340 Z"/>
   </svg>
+</div>
+
+<div class="festbar" id="festBar" role="status">
+  <span class="fb-dot" aria-hidden="true"></span>
+  <span id="fbLabel"></span>
+  <button id="fbHub" type="button">全年节日</button>
 </div>
 
 <main class="stage">
@@ -448,6 +538,17 @@
   </div>
 </div>
 
+<section class="hub" id="hub" aria-label="本年度节日列表">
+  <header class="hub-head">
+    <p class="hub-kicker" id="hubKicker"></p>
+    <h1 class="hub-title">四时佳期</h1>
+    <p class="hub-sub" id="hubSub"></p>
+    <div class="hub-actions" id="hubActions"></div>
+  </header>
+  <div class="hub-grid" id="hubGrid"></div>
+  <footer class="hub-foot" id="hubFoot"></footer>
+</section>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -457,7 +558,7 @@
 const $ = s => document.querySelector(s);
 const DEFAULTS = { to: "梦瑶", msg: "新的一年，天天开心，平安顺遂！", from: "马鑫鑫" };
 
-const TEMPLATES = [
+const NY_TEMPLATES = [
   { name: "稳妥吉祥", msg: "新的一年，天天开心，平安顺遂！" },
   { name: "事业顺遂", msg: "愿你新岁所求皆如愿，所行化坦途，日子滚烫，人间可爱。" },
   { name: "温柔文艺", msg: "旧岁千般皆如意，新年万事定称心。愿你被这个世界温柔以待。" },
@@ -465,6 +566,7 @@ const TEMPLATES = [
   { name: "朋友热闹", msg: "新的一年，钱要赚，觉要睡，别内耗，常相聚，事事都顺！" },
   { name: "恋人专属", msg: "往后的每一个新年，都想和你一起放烟花、吃饺子、数星星。" }
 ];
+let TEMPLATES = NY_TEMPLATES;
 
 const b64url = bytes => {
   let s = "";
@@ -502,6 +604,7 @@ const matchTemplate = msg => TEMPLATES.findIndex(t => t.msg === msg);
 function buildLocalLink(cfg){
   const base = location.origin + location.pathname;
   const parts = [];
+  if (typeof APP_MODE !== "undefined" && APP_MODE === "theme" && THEME && THEME.id !== "newyear") parts.push("f=" + THEME.id);
   if (matchTemplate(cfg.msg) >= 0) parts.push("t=" + matchTemplate(cfg.msg));
   else if (cfg.msg !== DEFAULTS.msg) parts.push("m=" + packText(cfg.msg));
   if (cfg.to !== DEFAULTS.to) parts.push("to=" + encodeURIComponent(cfg.to));
@@ -541,11 +644,11 @@ async function buildShareLink(cfg){
     const r = await fetch("/api/short", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ to: cfg.to, msg: cfg.msg, from: cfg.from })
+      body: JSON.stringify({ to: cfg.to, msg: cfg.msg, from: cfg.from, fest: (typeof THEME !== "undefined" && THEME && THEME.id) || "newyear" })
     });
     if (r.ok){
       const j = await r.json();
-      if (j && j.id) return { url: location.origin + "/?k=" + j.id, kind: "short" };
+      if (j && j.id) return { url: location.origin + "/?k=" + j.id + (APP_MODE === "theme" && THEME.id !== "newyear" ? "&f=" + THEME.id : ""), kind: "short" };
     }
   }catch(e){}
   return { url: local, kind: "local" };
@@ -559,7 +662,8 @@ async function resolveShortId(id){
         return {
           to: (j.to || "").trim() || DEFAULTS.to,
           msg: (j.msg || "").trim() || DEFAULTS.msg,
-          from: (j.from || "").trim() || DEFAULTS.from
+          from: (j.from || "").trim() || DEFAULTS.from,
+          fest: (j.fest || "").trim() || ""
         };
       }
     }
@@ -585,6 +689,373 @@ function clipName(v, fallback, keepList){
   if (keepList && keepList.indexOf(s) >= 0) return s;
   return clip3(s);
 }
+/* =========================================================
+   0.5 节日主题系统：日期、主题配置、年度节日列表
+   ========================================================= */
+const LUNAR_TABLE = {"2024":{"spring":"02-10","lantern":"02-24","dragonboat":"06-10","qixi":"08-10","midautumn":"09-17","double9":"10-11"},"2025":{"spring":"01-29","lantern":"02-12","dragonboat":"05-31","qixi":"08-29","midautumn":"10-06","double9":"10-29"},"2026":{"spring":"02-17","lantern":"03-03","dragonboat":"06-19","qixi":"08-19","midautumn":"09-25","double9":"10-18"},"2027":{"spring":"02-06","lantern":"02-20","dragonboat":"06-09","qixi":"08-08","midautumn":"09-15","double9":"10-08"},"2028":{"spring":"01-26","lantern":"02-09","dragonboat":"05-28","qixi":"08-26","midautumn":"10-03","double9":"10-26"},"2029":{"spring":"02-13","lantern":"02-27","dragonboat":"06-16","qixi":"08-16","midautumn":"09-22","double9":"10-16"},"2030":{"spring":"02-03","lantern":"02-17","dragonboat":"06-05","qixi":"08-05","midautumn":"09-12","double9":"10-05"},"2031":{"spring":"01-23","lantern":"02-06","dragonboat":"06-24","qixi":"08-24","midautumn":"10-01","double9":"10-24"},"2032":{"spring":"02-11","lantern":"02-25","dragonboat":"06-12","qixi":"08-12","midautumn":"09-19","double9":"10-12"},"2033":{"spring":"01-31","lantern":"02-14","dragonboat":"06-01","qixi":"08-01","midautumn":"09-08","double9":"10-01"},"2034":{"spring":"02-19","lantern":"03-05","dragonboat":"06-20","qixi":"08-20","midautumn":"09-27","double9":"10-20"},"2035":{"spring":"02-08","lantern":"02-22","dragonboat":"06-10","qixi":"08-10","midautumn":"09-16","double9":"10-09"},"2036":{"spring":"01-28","lantern":"02-11","dragonboat":"05-30","qixi":"08-28","midautumn":"10-04","double9":"10-27"},"2037":{"spring":"02-15","lantern":"03-01","dragonboat":"06-18","qixi":"08-17","midautumn":"09-24","double9":"10-17"},"2038":{"spring":"02-04","lantern":"02-18","dragonboat":"06-07","qixi":"08-07","midautumn":"09-13","double9":"10-07"},"2039":{"spring":"01-24","lantern":"02-07","dragonboat":"05-27","qixi":"08-26","midautumn":"10-02","double9":"10-26"},"2040":{"spring":"02-12","lantern":"02-26","dragonboat":"06-14","qixi":"08-14","midautumn":"09-20","double9":"10-14"},"2041":{"spring":"02-01","lantern":"02-15","dragonboat":"06-03","qixi":"08-03","midautumn":"09-10","double9":"10-03"},"2042":{"spring":"01-22","lantern":"02-05","dragonboat":"06-22","qixi":"08-22","midautumn":"09-28","double9":"10-22"},"2043":{"spring":"02-10","lantern":"02-24","dragonboat":"06-11","qixi":"08-11","midautumn":"09-17","double9":"10-11"},"2044":{"spring":"01-30","lantern":"02-13","dragonboat":"05-31","qixi":"07-31","midautumn":"10-05","double9":"10-29"},"2045":{"spring":"02-17","lantern":"03-03","dragonboat":"06-19","qixi":"08-19","midautumn":"09-25","double9":"10-18"}};
+const tp = (...pairs) => { const out = []; for (let i = 0; i < pairs.length; i += 2) out.push({ name: pairs[i], msg: pairs[i + 1] }); return out; };
+
+const FEST_DEFS = [
+  {
+    id: "newyear", name: "元旦", short: "新年", title: "新年快乐", mark: "福", eyebrowTxt: "",
+    date: { kind: "solar", m: 1, d: 1 }, lunarLabel: "正月初一·岁首", hubDate: "01.01",
+    tagline: "一元复始，万象更新",
+    msg: "新的一年，天天开心，平安顺遂！",
+    templates: NY_TEMPLATES,
+    cardName: "一封会放烟花的贺笺", sheetWord: "新年", fileWord: "新年祝福",
+    hub: { c1: "#0d1736", c2: "#091027", c3: "#060a18", accent: "#ffcf6b" },
+    ui: {},
+    scene: { type: "fireworks" },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round"><g stroke="#ffd580" opacity=".95"><circle cx="168" cy="54" r="4" fill="#fff3cf" stroke="none"/><g stroke-width="2"><path d="M168 54 L168 16"/><path d="M168 54 L198 24"/><path d="M168 54 L212 54"/><path d="M168 54 L198 86"/><path d="M168 54 L168 94"/><path d="M168 54 L138 86"/><path d="M168 54 L124 54"/><path d="M168 54 L138 24"/></g><g stroke="#ff9f6a" stroke-width="1.5" opacity=".8"><path d="M168 34 L168 22"/><path d="M186 39 L196 28"/><path d="M194 54 L208 54"/><path d="M186 69 L196 80"/><path d="M168 74 L168 90"/><path d="M150 69 L140 80"/><path d="M142 54 L128 54"/><path d="M150 39 L140 28"/></g></g><g stroke="#8fb7ff" stroke-width="1.6" opacity=".8"><circle cx="62" cy="36" r="2" fill="#dcebff" stroke="none"/><path d="M62 36 L62 14 M62 36 L82 18 M62 36 L88 38 M62 36 L80 56 M62 36 L62 60 M62 36 L44 56 M62 36 L38 38 M62 36 L44 18"/></g></g><path d="M0 118 L28 104 L44 110 L62 96 L78 108 L96 100 L112 112 L132 102 L150 114 L170 100 L190 112 L208 102 L226 114 L240 106 L240 140 L0 140 Z" fill="#060b1c" opacity=".85"/><g fill="#0a1024" stroke="#ffcf6b" stroke-width="1" opacity=".55"><rect x="24" y="116" width="10" height="18"/><rect x="42" y="108" width="12" height="26"/><rect x="64" y="114" width="9" height="20"/><rect x="186" y="112" width="11" height="22"/><rect x="206" y="106" width="13" height="28"/></g><g fill="#ffcf6b"><circle cx="30" cy="100" r="1.2"/><circle cx="104" cy="86" r="1.4"/><circle cx="118" cy="60" r="1"/><circle cx="86" cy="74" r="1.1"/><circle cx="212" cy="92" r="1.2"/></g></svg>`
+  },
+  {
+    id: "springfest", name: "春节", short: "新春", title: "新春快乐", mark: "春", eyebrowTxt: "新春佳节 · 万事顺意",
+    date: { kind: "lunar", key: "spring" }, lunarLabel: "正月初一", hubDate: "春",
+    tagline: "爆竹声中一岁除，春风送暖入屠苏",
+    msg: "新春大吉，万事顺意，岁岁常欢愉！",
+    templates: tp("吉祥如意", "新春大吉，万事顺意，岁岁常欢愉！", "事业红火", "新岁蒸蒸日上，所行皆坦途，所求皆如愿！", "家人安康", "新春添福添寿，阖家团圆，平安喜乐！", "朋友热闹", "新年好！钱要赚，觉要睡，常相聚，事事顺！", "温柔文艺", "旧岁千般皆如意，新年万事定称心。"),
+    cardName: "一封会放烟花的贺笺", sheetWord: "新春", fileWord: "新春祝福",
+    hub: { c1: "#4a0d12", c2: "#2a070d", c3: "#16040a", accent: "#ffcf6b" },
+    ui: { "--red": "#a8231a", "--p1": "#fff5e3", "--p2": "#fbe3bf", "--p3": "#f4d2a0", "--eyebrow-c": "rgba(122,72,30,.82)", "--msg-c": "#3c281a", "--line-c": "rgba(170,96,50,.55)", "--line-c2": "rgba(170,96,50,.4)", "--mark-c": "rgba(170,70,40,.9)", "--bar-bg": "rgba(40,10,10,.74)", "--bar-line": "rgba(255,196,120,.3)", "--bar-fg": "rgba(255,236,210,.86)", "--bar-hi": "rgba(255,170,90,.2)", "--bar-primary": "rgba(255,190,90,.94)", "--bar-primary-fg": "#3a1206", "--bar-on": "#ffd98f", "--bar-on-glow": "rgba(255,150,90,.9)", "--rip-c": "rgba(255,190,120,.8)", "--rip-glow": "rgba(255,120,80,.55)", "--gold": "#f0b25a" },
+    paper: ["#fff5e3", "#fbe3bf", "#f4d2a0"], titleColor: "#a8231a",
+    scene: { type: "fireworks", palette: [["#ffe0a0", "#ff9a3d", "#fff6e6"], ["#ff9a8a", "#ff4d4d", "#ffe8e0"], ["#ffe9a8", "#ffbe3d", "#fffbe8"], ["#ffc4a0", "#ff7043", "#fff0e4"], ["#f7c7ff", "#d05cff", "#fff0ff"]], spell: ["#fff4d6", "#ffcc66"] },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffcf6b" stroke-width="1.4" opacity=".55"><path d="M0 20 C50 30 80 12 120 22 C160 32 195 14 240 24" fill="none"/></g><line x1="78" y1="20" x2="78" y2="40" stroke="#ffcf6b" stroke-width="1.2"/><ellipse cx="78" cy="62" rx="24" ry="22" fill="#d8392a"/><ellipse cx="78" cy="62" rx="14" ry="22" fill="none" stroke="#ff9b6a" stroke-width="1.4" opacity=".6"/><rect x="66" y="38" width="24" height="5" rx="2" fill="#f2c66d"/><rect x="66" y="81" width="24" height="5" rx="2" fill="#f2c66d"/><path d="M78 86 L78 104 M74 86 L72 100 M82 86 L84 100" stroke="#e85a3d" stroke-width="2" stroke-linecap="round"/><line x1="152" y1="24" x2="152" y2="52" stroke="#ffcf6b" stroke-width="1.2"/><ellipse cx="152" cy="74" rx="28" ry="25" fill="#e2472f"/><ellipse cx="152" cy="74" rx="16" ry="25" fill="none" stroke="#ffb07a" stroke-width="1.5" opacity=".6"/><rect x="138" y="47" width="28" height="6" rx="2" fill="#f5cd76"/><rect x="138" y="96" width="28" height="6" rx="2" fill="#f5cd76"/><path d="M152 102 L152 120 M147 102 L145 116 M157 102 L159 116" stroke="#f0663f" stroke-width="2.2" stroke-linecap="round"/><g stroke="#5a2a1a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 112 C36 100 54 104 78 116"/><path d="M30 104 C34 94 42 88 52 86"/><path d="M18 106 C18 96 14 90 8 86"/></g><g fill="#ffd27a"><circle cx="52" cy="86" r="3"/><circle cx="8" cy="86" r="3"/><circle cx="40" cy="94" r="2.2"/><circle cx="22" cy="94" r="2.2"/></g><g fill="#ffe6a8" opacity=".8"><circle cx="200" cy="42" r="1.5"/><circle cx="214" cy="70" r="1"/><circle cx="192" cy="92" r="1.3"/><circle cx="118" cy="40" r="1.2"/><circle cx="40" cy="50" r="1.1"/></g></svg>`
+  },
+  {
+    id: "valentine", name: "情人节", short: "情人节", title: "情人节快乐", mark: "爱", eyebrowTxt: "情人节 · 爱意满满",
+    date: { kind: "solar", m: 2, d: 14 }, lunarLabel: "公历二月十四", hubDate: "02.14",
+    tagline: "愿所有的喜欢都有回应",
+    msg: "愿你被爱包围，甜蜜每一天，情人节快乐！",
+    templates: tp("甜蜜", "愿你被爱包围，甜蜜每一天，情人节快乐！", "告白", "遇见你之后，每一天都值得期待。", "陪伴", "往后余生，风雪是你，平淡是你，清贫也是你。", "单身友好", "愿你先爱自己，再遇良人，浪漫与自由都拥有。", "温柔", "愿你眼里有光，心中有爱，被这个世界温柔以待。"),
+    cardName: "一封会冒出爱心的贺笺", sheetWord: "情人节", fileWord: "情人节祝福",
+    hub: { c1: "#4d0c2b", c2: "#34081d", c3: "#1e0512", accent: "#ffa3c2" },
+    ui: { "--red": "#b3204a", "--p1": "#fff7f7", "--p2": "#fde7ec", "--p3": "#f7cfd9", "--eyebrow-c": "rgba(150,60,82,.82)", "--msg-c": "#43202b", "--line-c": "rgba(190,110,130,.5)", "--line-c2": "rgba(190,110,130,.36)", "--mark-c": "rgba(190,70,100,.9)", "--bar-bg": "rgba(40,8,22,.72)", "--bar-line": "rgba(255,150,180,.3)", "--bar-fg": "rgba(255,232,238,.9)", "--bar-hi": "rgba(255,130,165,.2)", "--bar-primary": "rgba(255,150,178,.95)", "--bar-primary-fg": "#3a0a1e", "--bar-on": "#ffc2d3", "--bar-on-glow": "rgba(255,120,160,.9)", "--rip-c": "rgba(255,170,195,.8)", "--rip-glow": "rgba(255,90,140,.55)", "--gold": "#e58aa2" },
+    paper: ["#fff7f7", "#fde7ec", "#f7cfd9"], titleColor: "#b3204a",
+    scene: {
+      type: "themed", sky: ["#1e0414", "#4a0d2c", "#8a1f4a"],
+      glow: [{ x: .5, y: .16, r: .72, c: "#ff6f9c", a: .25 }, { x: .1, y: .82, r: .5, c: "#ff9f5a", a: .10 }],
+      stars: 90,
+      celestial: { kind: "heart", x: .79, y: .18, r: .09, color: "#ff7fa5" },
+      ambient: [
+        { kind: "heart", n: 22, colors: ["#ff86a8", "#ffb3c9", "#ff5c8f"], size: [4, 10], vy: [-.55, -.22], a: .6 },
+        { kind: "bokeh", n: 14, colors: ["#ff9fbe", "#ffd0dc", "#ff6f9c"], size: [10, 30], vy: [-.18, -.06], a: .13 },
+        { kind: "spark", n: 26, colors: ["#ffe6f0", "#ffd0dc"], size: [1, 2.5], vy: [-.12, -.03], a: .7 }
+      ],
+      deco: ["heartNebula"],
+      ground: { kind: "hills", layers: [{ c: "#3a0a22", base: .90, amp: .045, a: .85 }, { c: "#1f0513", base: .95, amp: .03, a: .95 }] },
+      burst: { shape: "heart", colors: ["#ff8fb0", "#ff5c8f", "#ffd6e2", "#fff2f6"], count: 62, glow: "#ff7aa6", sound: "heart" },
+      spell: ["#fff0f5", "#ff9fbe"], wishColor: "#ff9fbe"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff0f5" opacity=".7"><circle cx="196" cy="34" r="2"/><circle cx="52" cy="30" r="1.5"/><circle cx="212" cy="90" r="1.5"/><circle cx="36" cy="78" r="1.2"/></g><g transform="translate(126 74)"><path d="M0 30 C-46 0 -42 -34 0 -10 C42 -34 46 0 0 30 Z" transform="translate(-18 -4) rotate(-8)" fill="#ff6f9c" opacity=".92"/><path d="M0 26 C-36 2 -32 -28 0 -8 C32 -28 36 2 0 26 Z" transform="translate(24 6) rotate(10)" fill="#ffa8c4" opacity=".95"/><path d="M-6 8 C-24 -2 -20 -18 -6 -8 C8 -18 12 -2 -6 8 Z" fill="#fff0f5" opacity=".8"/></g><g fill="none" stroke="#ffb8cf" stroke-width="1.4" opacity=".55"><path d="M28 112 C56 100 84 112 112 104"/><path d="M140 112 C164 102 190 114 216 104"/></g></svg>`
+  },
+  {
+    id: "lantern", name: "元宵节", short: "元宵", title: "元宵快乐", mark: "圆", eyebrowTxt: "元宵佳节 · 花好月圆",
+    date: { kind: "lunar", key: "lantern" }, lunarLabel: "正月十五", hubDate: "正月十五",
+    tagline: "花灯映月圆，汤圆甜心间",
+    msg: "月圆人团圆，元宵喜乐，岁岁皆安！",
+    templates: tp("团圆", "月圆人团圆，元宵喜乐，岁岁皆安！", "甜蜜", "吃一碗汤圆，盼一年圆满，元宵节快乐！", "花灯", "花灯映月圆，所愿皆成真，元宵喜乐！", "长辈", "元宵安康，身体康健，阖家幸福！", "简单", "元宵节快乐，愿日子热气腾腾，心里亮亮堂堂！"),
+    cardName: "一封会点亮花灯的贺笺", sheetWord: "元宵", fileWord: "元宵祝福",
+    hub: { c1: "#571018", c2: "#380a12", c3: "#1d050b", accent: "#ffc56a" },
+    ui: { "--red": "#a8231a", "--p1": "#fff6e6", "--p2": "#fbe6c6", "--p3": "#f5d3a6", "--eyebrow-c": "rgba(126,74,30,.82)", "--msg-c": "#3c281a", "--line-c": "rgba(172,104,48,.55)", "--line-c2": "rgba(172,104,48,.4)", "--mark-c": "rgba(176,74,34,.92)", "--bar-bg": "rgba(42,10,12,.74)", "--bar-line": "rgba(255,190,110,.3)", "--bar-fg": "rgba(255,234,208,.86)", "--bar-hi": "rgba(255,160,90,.2)", "--bar-primary": "rgba(255,186,88,.95)", "--bar-primary-fg": "#3b1306", "--bar-on": "#ffd48a", "--bar-on-glow": "rgba(255,140,80,.9)", "--rip-c": "rgba(255,186,120,.8)", "--rip-glow": "rgba(255,110,70,.55)", "--gold": "#efb05a" },
+    paper: ["#fff6e6", "#fbe6c6", "#f5d3a6"], titleColor: "#a8231a",
+    scene: {
+      type: "themed", sky: ["#1c050d", "#4a0c18", "#841c20"],
+      glow: [{ x: .5, y: .28, r: .7, c: "#ff9a5a", a: .22 }],
+      stars: 70,
+      celestial: { kind: "moon", x: .77, y: .2, r: .10, c1: "#fff9e8", c2: "#f2d39a", halo: "#ffcf8a" },
+      ambient: [
+        { kind: "skylantern", n: 9, colors: ["#ffb35c", "#ffcf7a"], size: [7, 15], vy: [-.28, -.1], a: .9 },
+        { kind: "ember", n: 36, colors: ["#ffd28a", "#ff9a4d"], size: [1, 2.4], vy: [-.4, -.12], a: .8 }
+      ],
+      deco: ["lanternRow"],
+      ground: { kind: "hills", layers: [{ c: "#3a0b12", base: .92, amp: .03, a: .75 }, { c: "#1c0509", base: .96, amp: .02, a: .9 }] },
+      burst: { shape: "orb", colors: ["#ffd27a", "#ff9a4d", "#fff0c8", "#ff6b4a"], count: 56, glow: "#ffb25c", sound: "lantern" },
+      spell: ["#fff4dc", "#ffc266"], wishColor: "#ffcf7a"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="178" cy="46" r="34" fill="#ffe6b0" opacity=".9"/><circle cx="178" cy="46" r="42" fill="none" stroke="#ffe6b0" stroke-width="1" opacity=".3"/><line x1="84" y1="0" x2="84" y2="26" stroke="#ffcf6b" stroke-width="1.2"/><ellipse cx="84" cy="54" rx="30" ry="27" fill="#d8392a"/><ellipse cx="84" cy="54" rx="17" ry="27" fill="none" stroke="#ffb07a" stroke-width="1.4" opacity=".55"/><rect x="69" y="25" width="30" height="6" rx="2" fill="#f5cd76"/><rect x="69" y="78" width="30" height="6" rx="2" fill="#f5cd76"/><path d="M84 84 L84 108 M79 84 L77 104 M89 84 L91 104" stroke="#f0663f" stroke-width="2.4" stroke-linecap="round"/><path d="M120 112 C124 132 188 132 192 112 Z" fill="#f4e6d2"/><ellipse cx="156" cy="112" rx="36" ry="7" fill="#fff6ea"/><circle cx="142" cy="106" r="8" fill="#fffdf8"/><circle cx="160" cy="103" r="9" fill="#ffffff"/><circle cx="176" cy="107" r="7.5" fill="#fffaf2"/><path d="M132 124 C148 131 166 131 182 124" stroke="#c9a26a" stroke-width="1.6" fill="none" opacity=".6"/><g fill="#ffe6a8"><circle cx="30" cy="34" r="1.5"/><circle cx="52" cy="72" r="1.2"/><circle cx="214" cy="110" r="1.4"/><circle cx="20" cy="108" r="1"/></g></svg>`
+  },
+  {
+    id: "dragonboat", name: "端午节", short: "端午", title: "端午安康", mark: "安", eyebrowTxt: "端午安康 · 粽叶飘香",
+    date: { kind: "lunar", key: "dragonboat" }, lunarLabel: "五月初五", hubDate: "五月初五",
+    tagline: "粽叶飘香，龙舟破浪",
+    msg: "端午安康，顺遂无恙，万事皆胜意！",
+    templates: tp("安康", "端午安康，顺遂无恙，万事皆胜意！", "轻松", "端午节快乐，粽叶飘香，好运常伴！", "长辈", "端午安康，愿您身体康健，笑口常开！", "诗意", "彩线轻缠，粽香情浓，愿你岁岁安康。", "朋友", "端午安康！记得吃粽子，也要记得想我～"),
+    cardName: "一封会飘起粽香的贺笺", sheetWord: "端午", fileWord: "端午祝福",
+    hub: { c1: "#073b34", c2: "#052722", c3: "#031715", accent: "#9fe6c0" },
+    ui: { "--red": "#0f6b52", "--p1": "#f7fbf3", "--p2": "#e9f4e4", "--p3": "#d5e9cf", "--eyebrow-c": "rgba(46,110,86,.82)", "--msg-c": "#1f332b", "--line-c": "rgba(80,140,110,.5)", "--line-c2": "rgba(80,140,110,.36)", "--mark-c": "rgba(40,120,90,.9)", "--bar-bg": "rgba(5,30,26,.72)", "--bar-line": "rgba(140,220,180,.26)", "--bar-fg": "rgba(228,246,238,.88)", "--bar-hi": "rgba(120,210,170,.18)", "--bar-primary": "rgba(126,214,170,.95)", "--bar-primary-fg": "#06261c", "--bar-on": "#a4f0c8", "--bar-on-glow": "rgba(100,230,170,.85)", "--rip-c": "rgba(150,235,190,.8)", "--rip-glow": "rgba(80,220,160,.5)", "--gold": "#7fd3a8" },
+    paper: ["#f7fbf3", "#e9f4e4", "#d5e9cf"], titleColor: "#0f6b52",
+    scene: {
+      type: "themed", sky: ["#02100f", "#062a26", "#0c4a3c"],
+      glow: [{ x: .5, y: .1, r: .7, c: "#6fe0b0", a: .14 }],
+      stars: 50,
+      celestial: { kind: "moon", x: .81, y: .15, r: .065, c1: "#f4fff6", c2: "#cfe8d8", halo: "#a8e6c8" },
+      ambient: [
+        { kind: "leaf", n: 26, colors: ["#7fc98a", "#a8d97a", "#4f9e6a", "#d9c76a"], size: [6, 12], vy: [.35, .85], a: .78 },
+        { kind: "spark", n: 18, colors: ["#d6ffe0", "#ffd98a"], size: [.8, 2], vy: [-.15, -.04], a: .6 }
+      ],
+      deco: ["waves", "boat"],
+      burst: { shape: "leaf", colors: ["#8fd694", "#c9e87a", "#4f9e6a", "#f0e2a0"], count: 56, glow: "#7fe0b0", sound: "water" },
+      spell: ["#effff4", "#9fe8b8"], wishColor: "#9fe8b8"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(64 70) rotate(-10)"><path d="M0 -32 L30 22 L-30 22 Z" fill="#4f9e6a"/><path d="M0 -32 L14 -2 C4 4 -10 4 -20 -4 Z" fill="#6fbf7f" opacity=".8"/><path d="M-30 22 C-14 12 14 12 30 22" stroke="#2f6e4a" stroke-width="3" fill="none"/><path d="M-18 6 C-4 12 12 8 22 2" stroke="#e8d58a" stroke-width="2" fill="none" opacity=".8"/></g><g transform="translate(140 76)"><path d="M-62 12 C-40 26 40 26 62 10 C46 18 -44 20 -62 12 Z" fill="#e8b04a"/><path d="M-50 12 C-34 -2 -6 -2 12 4 C30 -2 46 -4 58 4 C44 14 -40 20 -50 12 Z" fill="#123f3a"/><path d="M56 6 C64 -6 70 -16 62 -24 C74 -22 78 -8 68 8 Z" fill="#d8392a"/><circle cx="65" cy="-12" r="2.2" fill="#ffe6a8"/><path d="M-56 10 C-66 0 -68 -10 -60 -16 C-52 -8 -50 2 -48 8 Z" fill="#d8392a"/><g stroke="#ffd27a" stroke-width="2" stroke-linecap="round"><path d="M-30 2 L-24 -10"/><path d="M-16 0 L-10 -12"/><path d="M-2 0 L4 -12"/><path d="M12 0 L18 -12"/></g><g fill="#ffe6b8"><circle cx="-28" cy="-6" r="3"/><circle cx="-14" cy="-6" r="3"/><circle cx="0" cy="-6" r="3"/><circle cx="14" cy="-6" r="3"/></g></g><g fill="none" stroke="#8fe3c0" stroke-width="1.6" opacity=".65"><path d="M8 116 C28 106 44 126 66 116 C86 106 102 126 124 116 C146 106 164 126 188 116 C204 108 222 124 238 116"/><path d="M18 128 C40 120 58 136 82 128 C104 120 122 136 146 128 C168 120 188 134 212 128" opacity=".5"/></g><g fill="#c9e8a0"><circle cx="208" cy="36" r="1.4"/><circle cx="34" cy="34" r="1.2"/><circle cx="188" cy="54" r="1"/><circle cx="102" cy="30" r="1.2"/></g></svg>`
+  },
+  {
+    id: "qixi", name: "七夕节", short: "七夕", title: "七夕快乐", mark: "巧", eyebrowTxt: "七夕佳节 · 星河长明",
+    date: { kind: "lunar", key: "qixi" }, lunarLabel: "七月初七", hubDate: "七月初七",
+    tagline: "金风玉露一相逢，便胜却人间无数",
+    msg: "星河长明，所爱皆所愿，七夕快乐！",
+    templates: tp("告白", "星河长明，所爱皆所愿，七夕快乐！", "陪伴", "七月初七，愿有情人终成眷属，岁岁长相见。", "单身", "愿你先成为更好的自己，再遇见更好的爱。", "温柔", "愿所有的喜欢都有回应，所有的等待都不被辜负。", "简单", "七夕快乐，愿你被爱，也被自己爱着。"),
+    cardName: "一封会搭起鹊桥的贺笺", sheetWord: "七夕", fileWord: "七夕祝福",
+    hub: { c1: "#221750", c2: "#150f38", c3: "#0a0722", accent: "#c9b6ff" },
+    ui: { "--red": "#5a3aa8", "--p1": "#fbf8ff", "--p2": "#f0e9fb", "--p3": "#e1d5f5", "--eyebrow-c": "rgba(98,74,160,.82)", "--msg-c": "#2c2444", "--line-c": "rgba(140,116,200,.5)", "--line-c2": "rgba(140,116,200,.36)", "--mark-c": "rgba(110,80,190,.9)", "--bar-bg": "rgba(12,8,40,.74)", "--bar-line": "rgba(180,160,255,.28)", "--bar-fg": "rgba(236,232,255,.88)", "--bar-hi": "rgba(160,140,255,.2)", "--bar-primary": "rgba(190,168,255,.95)", "--bar-primary-fg": "#1a1038", "--bar-on": "#d4c4ff", "--bar-on-glow": "rgba(150,120,255,.9)", "--rip-c": "rgba(190,170,255,.8)", "--rip-glow": "rgba(130,100,255,.55)", "--gold": "#b9a4ff" },
+    paper: ["#fbf8ff", "#f0e9fb", "#e1d5f5"], titleColor: "#5a3aa8",
+    scene: {
+      type: "themed", sky: ["#07061f", "#171244", "#30246e"],
+      glow: [{ x: .5, y: .2, r: .8, c: "#8f7bff", a: .2 }],
+      stars: 160, milky: { angle: -0.42, y: .34, width: .18 },
+      celestial: null,
+      ambient: [
+        { kind: "star", n: 30, colors: ["#d9d0ff", "#fff0c8", "#b8a8ff"], size: [1.2, 3], vy: [-.16, -.03], a: .85 },
+        { kind: "heart", n: 8, colors: ["#ffa8d0", "#ffd0e8"], size: [3, 6], vy: [-.25, -.1], a: .4 }
+      ],
+      deco: ["bridge"],
+      burst: { shape: "star", colors: ["#e6dcff", "#b8a8ff", "#ffe0a8", "#fff8f0"], count: 62, glow: "#b8a8ff", sound: "star" },
+      spell: ["#f6f2ff", "#c9b6ff"], wishColor: "#cfc0ff"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff0c8"><circle cx="34" cy="34" r="1.6"/><circle cx="62" cy="20" r="1.1"/><circle cx="202" cy="42" r="1.5"/><circle cx="216" cy="86" r="1.2"/><circle cx="120" cy="18" r="1.3"/><circle cx="86" cy="94" r="1.1"/><circle cx="176" cy="102" r="1.2"/></g><g fill="none" stroke="#c9b6ff" stroke-width="1.8" opacity=".85"><path d="M28 96 C70 26 170 26 212 96"/><path d="M44 96 C82 44 158 44 196 96" opacity=".4"/></g><g fill="#e6dcff"><path d="M50 82 l6 -4 l6 4 l-6 2 z"/><path d="M74 64 l6 -4 l6 4 l-6 2 z"/><path d="M100 53 l6 -4 l6 4 l-6 2 z"/><path d="M128 50 l6 -4 l6 4 l-6 2 z"/><path d="M156 57 l6 -4 l6 4 l-6 2 z"/><path d="M180 72 l6 -4 l6 4 l-6 2 z"/></g><g fill="#ffe6a8"><circle cx="24" cy="92" r="3.4"/><circle cx="216" cy="92" r="3.4"/><circle cx="24" cy="92" r="8" opacity=".18"/><circle cx="216" cy="92" r="8" opacity=".18"/></g><path d="M120 128 C108 120 110 110 120 115 C130 110 132 120 120 128 Z" fill="#ffd6e2" opacity=".9"/></svg>`
+  },
+  {
+    id: "midautumn", name: "中秋节", short: "中秋", title: "中秋快乐", mark: "月", eyebrowTxt: "中秋佳节 · 花好月圆",
+    date: { kind: "lunar", key: "midautumn" }, lunarLabel: "八月十五", hubDate: "八月十五",
+    tagline: "但愿人长久，千里共婵娟",
+    msg: "月圆人团圆，花好月更圆，中秋快乐！",
+    templates: tp("团圆", "月圆人团圆，花好月更圆，中秋快乐！", "长辈", "中秋快乐，愿您身体安康，阖家幸福！", "思念", "但愿人长久，千里共婵娟，中秋快乐！", "朋友", "中秋快乐！月亮都圆了，记得常相聚～", "简单", "中秋快乐，愿所得皆所愿，日子甜甜的！"),
+    cardName: "一封会洒满月色的贺笺", sheetWord: "中秋", fileWord: "中秋祝福",
+    hub: { c1: "#132a5c", c2: "#0c1c40", c3: "#060f24", accent: "#ffd88a" },
+    ui: { "--red": "#9a5514", "--p1": "#fffaf0", "--p2": "#f9eed7", "--p3": "#f0dfbd", "--eyebrow-c": "rgba(140,94,40,.82)", "--msg-c": "#3a2c1a", "--line-c": "rgba(176,128,64,.55)", "--line-c2": "rgba(176,128,64,.4)", "--mark-c": "rgba(170,110,40,.92)", "--bar-bg": "rgba(7,15,40,.74)", "--bar-line": "rgba(250,210,140,.28)", "--bar-fg": "rgba(250,240,220,.88)", "--bar-hi": "rgba(250,200,120,.18)", "--bar-primary": "rgba(244,200,122,.95)", "--bar-primary-fg": "#33200a", "--bar-on": "#ffe0a0", "--bar-on-glow": "rgba(255,200,110,.9)", "--rip-c": "rgba(255,224,160,.8)", "--rip-glow": "rgba(255,190,100,.55)", "--gold": "#e8b869" },
+    paper: ["#fffaf0", "#f9eed7", "#f0dfbd"], titleColor: "#9a5514",
+    scene: {
+      type: "themed", sky: ["#040a20", "#0b1a40", "#1a305e"],
+      glow: [{ x: .74, y: .2, r: .62, c: "#ffd88a", a: .26 }, { x: .2, y: .9, r: .5, c: "#5f8fd8", a: .08 }],
+      stars: 120,
+      clouds: { n: 4, color: "#cfe0ff", a: .11, y: .26 },
+      celestial: { kind: "moon", x: .75, y: .2, r: .155, c1: "#fffdf2", c2: "#f5e2b8", halo: "#ffe2a8", rabbit: true },
+      ambient: [
+        { kind: "petal", n: 34, colors: ["#ffd98a", "#ffc45c", "#ffe9b0", "#fff2d0"], size: [2, 4.6], vy: [.22, .55], a: .85 },
+        { kind: "skylantern", n: 5, colors: ["#ffb35c", "#ffcf7a"], size: [5, 10], vy: [-.2, -.08], a: .7 }
+      ],
+      deco: [],
+      ground: { kind: "hills", layers: [{ c: "#07112c", base: .92, amp: .035, a: .9 }] },
+      burst: { shape: "petal", colors: ["#ffe2a0", "#ffc45c", "#fff6e2", "#ffd27a"], count: 66, glow: "#ffd27a", sound: "pluck" },
+      spell: ["#fff8e6", "#ffe0a0"], wishColor: "#ffd88a"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="160" cy="66" r="46" fill="#fff4d6" opacity=".18"/><circle cx="160" cy="66" r="36" fill="#fff8e2"/><circle cx="160" cy="66" r="30" fill="#fffdf2"/><g fill="#e6cfa0" opacity=".55"><circle cx="148" cy="56" r="5"/><circle cx="172" cy="74" r="6"/><circle cx="166" cy="52" r="3"/></g><g transform="translate(152 78)" fill="#c89a5c" opacity=".8"><ellipse cx="0" cy="4" rx="12" ry="9"/><circle cx="11" cy="-6" r="6.5"/><path d="M8 -10 C5 -24 8 -28 11 -28 C13 -26 12 -16 12 -10 Z"/><path d="M13 -10 C14 -22 17 -26 19 -25 C20 -22 17 -14 15 -10 Z"/><circle cx="-12" cy="6" r="4"/></g><g fill="#cfe0ff" opacity=".35"><ellipse cx="64" cy="96" rx="44" ry="9"/><ellipse cx="88" cy="88" rx="24" ry="7"/><ellipse cx="198" cy="104" rx="36" ry="7"/></g><g stroke="#5a3a1a" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M0 34 C28 40 44 52 58 74"/><path d="M30 42 C38 34 46 30 56 28"/></g><g fill="#ffd27a"><circle cx="56" cy="28" r="2.4"/><circle cx="62" cy="34" r="2"/><circle cx="48" cy="34" r="1.8"/><circle cx="58" cy="70" r="2.2"/><circle cx="22" cy="66" r="1.2"/><circle cx="90" cy="44" r="1.2"/></g><g fill="#ffe6a8"><circle cx="30" cy="24" r="1.3"/><circle cx="206" cy="36" r="1.2"/><circle cx="104" cy="104" r="1.2"/></g></svg>`
+  },
+  {
+    id: "nationalday", name: "国庆节", short: "国庆", title: "国庆快乐", mark: "庆", eyebrowTxt: "国庆佳节 · 山河锦绣",
+    date: { kind: "solar", m: 10, d: 1 }, lunarLabel: "公历十月一日", hubDate: "10.01",
+    tagline: "山河锦绣，国泰民安",
+    msg: "山河锦绣，国泰民安，国庆快乐！",
+    templates: tp("祝福", "山河锦绣，国泰民安，国庆快乐！", "假期", "国庆快乐，愿你假期尽兴，生活有味！", "家人", "盛世华诞，举家同庆，幸福安康！", "朋友", "国庆快乐！愿你的日子红红火火，蒸蒸日上！", "文艺", "愿以寸心寄华夏，且将岁月赠山河。"),
+    cardName: "一封会放烟花的贺笺", sheetWord: "国庆", fileWord: "国庆祝福",
+    hub: { c1: "#4c1010", c2: "#310a0c", c3: "#1a0508", accent: "#ffd166" },
+    ui: { "--red": "#b3261c", "--p1": "#fff7ec", "--p2": "#f9e9d1", "--p3": "#f1d8b4", "--eyebrow-c": "rgba(140,70,34,.82)", "--msg-c": "#3b2416", "--line-c": "rgba(180,110,50,.55)", "--line-c2": "rgba(180,110,50,.4)", "--mark-c": "rgba(186,60,30,.9)", "--bar-bg": "rgba(38,8,8,.74)", "--bar-line": "rgba(255,200,120,.3)", "--bar-fg": "rgba(255,236,214,.88)", "--bar-hi": "rgba(255,160,90,.2)", "--bar-primary": "rgba(255,196,92,.95)", "--bar-primary-fg": "#3b1206", "--bar-on": "#ffd486", "--bar-on-glow": "rgba(255,150,80,.9)", "--rip-c": "rgba(255,200,120,.8)", "--rip-glow": "rgba(255,120,70,.55)", "--gold": "#f2bc5e" },
+    paper: ["#fff7ec", "#f9e9d1", "#f1d8b4"], titleColor: "#b3261c",
+    scene: { type: "fireworks", palette: [["#ffe6a8", "#ffc45c", "#fff8e4"], ["#ff9a8a", "#ff4747", "#ffe6e0"], ["#ffd27a", "#ff9d2e", "#fff6e0"], ["#bdefff", "#6fd3ff", "#eafaff"], ["#ffb3c8", "#ff5c8a", "#fff0f5"]], spell: ["#fff3d6", "#ffd166"] },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#ffd27a" stroke-width="1.5" opacity=".65" stroke-linecap="round"><path d="M120 44 L120 10"/><path d="M120 44 L150 16"/><path d="M120 44 L166 44"/><path d="M120 44 L150 72"/><path d="M120 44 L120 78"/><path d="M120 44 L90 72"/><path d="M120 44 L74 44"/><path d="M120 44 L90 16"/></g><path d="M120 20 L126 36 L143 37 L130 48 L134 65 L120 55 L106 65 L110 48 L97 37 L114 36 Z" fill="#ffd45c"/><path d="M0 104 C40 86 78 96 118 90 C158 84 196 94 240 84 L240 104 C196 112 158 104 118 110 C78 116 40 108 0 122 Z" fill="#c22a20" opacity=".9"/><path d="M0 116 C44 100 82 112 122 106 C162 100 200 110 240 100 L240 116 C200 124 162 116 122 122 C82 128 44 118 0 132 Z" fill="#8f1a14" opacity=".9"/><g fill="#ffe6a8"><circle cx="46" cy="56" r="1.6"/><circle cx="196" cy="60" r="1.4"/><circle cx="208" cy="28" r="1.2"/><circle cx="32" cy="30" r="1.2"/></g></svg>`
+  },
+  {
+    id: "double9", name: "重阳节", short: "重阳", title: "重阳安康", mark: "久", eyebrowTxt: "重阳佳节 · 岁岁安康",
+    date: { kind: "lunar", key: "double9" }, lunarLabel: "九月初九", hubDate: "九月初九",
+    tagline: "岁岁重阳，今又重阳",
+    msg: "岁岁重阳，久久安康，愿家人常伴左右！",
+    templates: tp("长辈", "岁岁重阳，久久安康，愿家人常伴左右！", "登高", "登高望远，秋光正好，重阳安康！", "思念", "九月九，思念长，愿牵挂的人都平安健康。", "朋友", "重阳快乐，愿你岁月从容，喜乐久久！", "简单", "重阳安康，愿所得皆欢喜，所盼皆如愿！"),
+    cardName: "一封会开满菊花的贺笺", sheetWord: "重阳", fileWord: "重阳祝福",
+    hub: { c1: "#5a2a10", c2: "#3a1a0a", c3: "#1e0d05", accent: "#ffcf7a" },
+    ui: { "--red": "#a04a16", "--p1": "#fff8ec", "--p2": "#f8ebd5", "--p3": "#efd9b7", "--eyebrow-c": "rgba(140,84,36,.82)", "--msg-c": "#3a2a16", "--line-c": "rgba(176,120,60,.55)", "--line-c2": "rgba(176,120,60,.4)", "--mark-c": "rgba(176,96,36,.92)", "--bar-bg": "rgba(30,15,7,.76)", "--bar-line": "rgba(250,200,130,.28)", "--bar-fg": "rgba(250,238,220,.88)", "--bar-hi": "rgba(240,180,100,.18)", "--bar-primary": "rgba(238,180,104,.95)", "--bar-primary-fg": "#33190a", "--bar-on": "#ffd494", "--bar-on-glow": "rgba(250,180,90,.9)", "--rip-c": "rgba(255,210,150,.8)", "--rip-glow": "rgba(240,160,80,.55)", "--gold": "#e8a95c" },
+    paper: ["#fff8ec", "#f8ebd5", "#efd9b7"], titleColor: "#a04a16",
+    scene: {
+      type: "themed", sky: ["#190c05", "#3f1e0c", "#7a3d16"],
+      glow: [{ x: .5, y: .62, r: .6, c: "#ffb25c", a: .24 }],
+      stars: 40,
+      clouds: { n: 3, color: "#ffd9a8", a: .10, y: .3 },
+      celestial: { kind: "sun", x: .5, y: .5, r: .085, c1: "#fff3c4", c2: "#ffb85c", halo: "#ffb25c" },
+      ambient: [
+        { kind: "maple", n: 24, colors: ["#ffb347", "#f08a3c", "#ffd27a", "#d95b2a"], size: [5, 10], vy: [.3, .7], a: .8 },
+        { kind: "spark", n: 16, colors: ["#ffe0b0"], size: [1, 2], vy: [-.12, -.03], a: .5 }
+      ],
+      deco: ["geese", "chrys"],
+      ground: { kind: "hills", layers: [{ c: "#3a1c0d", base: .84, amp: .07, a: .9 }, { c: "#1d0d06", base: .93, amp: .045, a: .95 }] },
+      burst: { shape: "petal", colors: ["#ffd27a", "#ffb347", "#fff0c8", "#ff8a4a"], count: 62, glow: "#ffb65c", sound: "warm" },
+      spell: ["#fff6e2", "#ffc978"], wishColor: "#ffcf8a"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="188" cy="44" r="24" fill="#ffd88a" opacity=".85"/><path d="M0 112 L36 84 L66 104 L98 76 L132 102 L166 82 L202 106 L240 88 L240 140 L0 140 Z" fill="#3a1c0d" opacity=".85"/><path d="M0 126 L44 104 L78 120 L116 98 L154 118 L190 102 L240 122 L240 140 L0 140 Z" fill="#1d0d06"/><g transform="translate(58 96)"><g fill="#ffcf6b"><ellipse rx="4" ry="14"/><ellipse rx="4" ry="14" transform="rotate(30)"/><ellipse rx="4" ry="14" transform="rotate(60)"/><ellipse rx="4" ry="14" transform="rotate(90)"/><ellipse rx="4" ry="14" transform="rotate(120)"/><ellipse rx="4" ry="14" transform="rotate(150)"/></g><g fill="#ffe6a8"><ellipse rx="3.2" ry="10" transform="rotate(15)"/><ellipse rx="3.2" ry="10" transform="rotate(75)"/><ellipse rx="3.2" ry="10" transform="rotate(135)"/></g><circle r="4.5" fill="#d98a2e"/></g><g fill="none" stroke="#ffe6c2" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M86 44 l6 -5 l6 5"/><path d="M110 36 l5 -4 l5 4"/><path d="M132 44 l6 -5 l6 5"/><path d="M110 52 l4 -3 l4 3"/><path d="M60 54 l5 -4 l5 4"/></g><g fill="#ffe6a8"><circle cx="34" cy="30" r="1.4"/><circle cx="218" cy="94" r="1.2"/><circle cx="210" cy="26" r="1"/></g></svg>`
+  },
+  {
+    id: "halloween", name: "万圣节", short: "万圣节", title: "万圣节快乐", mark: "糖", eyebrowTxt: "万圣奇妙夜 · 不给糖就捣蛋",
+    date: { kind: "solar", m: 10, d: 31 }, lunarLabel: "公历十月三十一", hubDate: "10.31",
+    tagline: "不给糖，就捣蛋",
+    msg: "不给糖就捣蛋，万圣节快乐！",
+    templates: tp("捣蛋", "不给糖就捣蛋，万圣节快乐！", "搞怪", "今晚扮成小鬼，来偷走你的不开心！", "甜酷", "南瓜灯亮起，愿你奇遇不断，快乐加倍！", "朋友", "万圣节快乐！糖果归你，好运也归你～", "惊喜", "万圣奇妙夜，愿你被生活温柔“惊”喜！"),
+    cardName: "一封会飞出小蝙蝠的贺笺", sheetWord: "万圣", fileWord: "万圣节祝福",
+    hub: { c1: "#3a1158", c2: "#240b38", c3: "#12051f", accent: "#ff9a3d" },
+    ui: { "--red": "#6b2a9a", "--p1": "#fff8ef", "--p2": "#f9eadb", "--p3": "#f0d7c6", "--eyebrow-c": "rgba(120,70,130,.82)", "--msg-c": "#33233a", "--line-c": "rgba(160,110,170,.5)", "--line-c2": "rgba(160,110,170,.36)", "--mark-c": "rgba(210,110,30,.95)", "--bar-bg": "rgba(15,6,26,.8)", "--bar-line": "rgba(255,160,80,.3)", "--bar-fg": "rgba(255,236,222,.9)", "--bar-hi": "rgba(255,140,60,.2)", "--bar-primary": "rgba(255,154,61,.96)", "--bar-primary-fg": "#2a1204", "--bar-on": "#ffb45e", "--bar-on-glow": "rgba(255,140,60,.9)", "--rip-c": "rgba(255,170,90,.85)", "--rip-glow": "rgba(200,90,255,.55)", "--gold": "#ff9a3d" },
+    paper: ["#fff8ef", "#f9eadb", "#f0d7c6"], titleColor: "#6b2a9a",
+    scene: {
+      type: "themed", sky: ["#08031a", "#1c0a36", "#3d1258"],
+      glow: [{ x: .78, y: .2, r: .55, c: "#ff8a2a", a: .24 }],
+      stars: 80,
+      clouds: { n: 3, color: "#b98aff", a: .08, y: .3 },
+      celestial: { kind: "moon", x: .78, y: .2, r: .115, c1: "#ffe3a8", c2: "#ff9a3c", halo: "#ff8a2a", craters: true },
+      ambient: [
+        { kind: "bat", n: 7, colors: ["#140a24", "#28113c"], size: [7, 13], vx: [.35, .9], y: [.06, .36], a: .85 },
+        { kind: "ember", n: 20, colors: ["#ffb45e", "#c06bff"], size: [1, 2.2], vy: [-.22, -.05], a: .6 }
+      ],
+      deco: ["pumpkinsCarved"],
+      ground: { kind: "hills", layers: [{ c: "#1a0a2a", base: .89, amp: .05, a: .9 }, { c: "#0b0414", base: .95, amp: .035, a: .95 }] },
+      burst: { shape: "bat", colors: ["#ff9a3d", "#ffd27a", "#b06bff", "#fff0d0"], count: 48, glow: "#ff9a3d", sound: "spook" },
+      spell: ["#ffe6c2", "#ff9a3d"], wishColor: "#ff9a3d"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="176" cy="46" r="30" fill="#ffb35c"/><circle cx="176" cy="46" r="38" fill="#ff9a3d" opacity=".22"/><g fill="#140a22"><path d="M68 44 C58 36 50 36 44 40 C50 42 56 46 60 52 C56 54 52 58 50 64 C58 60 64 58 70 58 C76 58 82 60 90 64 C88 58 84 54 80 52 C84 46 90 42 96 40 C90 36 82 36 76 44 L72 50 Z" transform="rotate(-14 70 50)"/><path d="M112 74 C106 68 100 68 96 71 C100 72 104 75 107 79 C104 81 101 84 100 88 C105 85 109 84 113 84 C117 84 121 85 126 88 C125 84 122 81 119 79 C122 75 126 72 130 71 C126 68 120 68 116 74 L114 78 Z" transform="rotate(10 112 80)" opacity=".9"/><path d="M212 96 C206 90 200 90 196 93 C200 94 204 97 207 101 C204 103 201 106 200 110 C205 107 209 106 213 106 C217 106 221 107 226 110 C225 106 222 103 219 101 C222 97 226 94 230 93 C226 90 220 90 216 96 L214 100 Z" opacity=".85"/></g><g transform="translate(70 100)"><ellipse cx="-16" cy="0" rx="16" ry="22" fill="#f08a2e"/><ellipse cx="16" cy="0" rx="16" ry="22" fill="#f08a2e"/><ellipse cx="0" cy="0" rx="18" ry="24" fill="#ff9a3d"/><path d="M-3 -24 C-2 -32 2 -34 4 -30 C3 -26 2 -24 2 -20 Z" fill="#4f8a4a"/><path d="M-9 -4 l8 6 l-9 1 z M9 -4 l8 6 l-9 1 z" fill="#2a1206"/><path d="M-12 8 C-6 16 6 16 12 8 C8 12 -6 12 -12 8 Z" fill="#2a1206"/></g><g fill="#ffe6a8"><circle cx="30" cy="34" r="1.4"/><circle cx="120" cy="26" r="1.2"/><circle cx="214" cy="74" r="1.2"/><circle cx="44" cy="70" r="1"/></g></svg>`
+  },
+  {
+    id: "thanksgiving", name: "感恩节", short: "感恩", title: "感恩节快乐", mark: "恩", eyebrowTxt: "感恩节 · 感恩相伴",
+    date: { kind: "nth", m: 11, wd: 4, nth: 4 }, lunarLabel: "十一月第四个周四", hubDate: "11月第4个周四",
+    tagline: "心怀感恩，所遇皆温柔",
+    msg: "感恩相伴，温暖常在，感恩节快乐！",
+    templates: tp("感恩", "感恩相伴，温暖常在，感恩节快乐！", "家人", "感恩有你，一路同行，愿我们都好好的。", "朋友", "谢谢你出现在我的生活里，感恩节快乐！", "文艺", "山河远阔，人间烟火，感恩每一份遇见。", "简单", "感恩节快乐，愿你心怀暖阳，所遇皆温柔！"),
+    cardName: "一封会飘落枫叶的贺笺", sheetWord: "感恩", fileWord: "感恩节祝福",
+    hub: { c1: "#5c2a12", c2: "#3a1a0c", c3: "#1c0d05", accent: "#ffbe6b" },
+    ui: { "--red": "#9a4a1a", "--p1": "#fff8ec", "--p2": "#f9ead4", "--p3": "#f0d8b6", "--eyebrow-c": "rgba(140,84,36,.82)", "--msg-c": "#3a2a16", "--line-c": "rgba(176,120,60,.55)", "--line-c2": "rgba(176,120,60,.4)", "--mark-c": "rgba(180,96,36,.92)", "--bar-bg": "rgba(30,14,6,.78)", "--bar-line": "rgba(250,190,120,.28)", "--bar-fg": "rgba(250,238,220,.88)", "--bar-hi": "rgba(240,170,90,.18)", "--bar-primary": "rgba(238,168,90,.95)", "--bar-primary-fg": "#33190a", "--bar-on": "#ffd18f", "--bar-on-glow": "rgba(250,170,80,.9)", "--rip-c": "rgba(255,200,140,.8)", "--rip-glow": "rgba(235,140,70,.55)", "--gold": "#e8a85a" },
+    paper: ["#fff8ec", "#f9ead4", "#f0d8b6"], titleColor: "#9a4a1a",
+    scene: {
+      type: "themed", sky: ["#1f0e06", "#4e2610", "#9a5220"],
+      glow: [{ x: .26, y: .24, r: .55, c: "#ffcf7a", a: .24 }],
+      stars: 40,
+      clouds: { n: 3, color: "#ffe0b8", a: .09, y: .3 },
+      celestial: { kind: "sun", x: .24, y: .24, r: .085, c1: "#fff2c2", c2: "#ffb45e", halo: "#ffb45e" },
+      ambient: [
+        { kind: "maple", n: 26, colors: ["#ffb347", "#f08a3c", "#ffd27a", "#c9502a"], size: [5, 10], vy: [.32, .75], a: .8 },
+        { kind: "bokeh", n: 8, colors: ["#ffcf8a"], size: [8, 20], vy: [-.12, -.04], a: .08 }
+      ],
+      deco: ["pumpkinsPlain", "wheat"],
+      ground: { kind: "hills", layers: [{ c: "#2a1408", base: .87, amp: .06, a: .9 }, { c: "#140a04", base: .94, amp: .04, a: .95 }] },
+      burst: { shape: "maple", colors: ["#ffb347", "#ffd27a", "#e8732e", "#fff0c8"], count: 56, glow: "#ffb35c", sound: "warm" },
+      spell: ["#fff2d8", "#ffbe66"], wishColor: "#ffc476"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="52" cy="42" r="26" fill="#ffcf7a" opacity=".8"/><g transform="translate(120 96)"><ellipse cx="-26" cy="4" rx="24" ry="26" fill="#e07a2e"/><ellipse cx="26" cy="4" rx="24" ry="26" fill="#e07a2e"/><ellipse cx="0" cy="0" rx="28" ry="30" fill="#f59a3c"/><path d="M-5 -30 C-4 -40 4 -42 6 -36 C4 -32 3 -28 2 -24 Z" fill="#4f7a3a"/><path d="M-14 0 C-22 14 -10 26 0 20 C10 26 22 14 14 0" fill="none" stroke="#ffcf7a" stroke-width="2" opacity=".5"/></g><path d="M50 96 l5 -12 l5 6 l4 -10 l4 10 l5 -6 l5 12 l-8 0 l2 8 l-8 -3 l-8 3 l2 -8 z" transform="rotate(-18 62 94)" fill="#ffb347"/><path d="M190 54 l4 -10 l4 5 l3 -8 l3 8 l4 -5 l4 10 l-6 0 l2 6 l-7 -2 l-7 2 l2 -6 z" transform="rotate(16 198 52)" fill="#e8732e"/><g stroke="#ffd27a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"><path d="M190 122 C194 92 200 74 206 58"/><path d="M196 112 l-8 -4 M198 98 l8 -4 M200 88 l-8 -4 M203 76 l8 -4 M205 66 l-7 -4"/></g><g fill="#ffe6a8"><circle cx="32" cy="28" r="1.3"/><circle cx="210" cy="26" r="1.2"/><circle cx="156" cy="38" r="1.2"/></g></svg>`
+  },
+  {
+    id: "christmas", name: "圣诞节", short: "圣诞", title: "圣诞快乐", mark: "诞", eyebrowTxt: "圣诞节 · 平安喜乐",
+    date: { kind: "solar", m: 12, d: 25 }, lunarLabel: "公历十二月二十五", hubDate: "12.25",
+    tagline: "愿所有美好都如期而至",
+    msg: "圣诞快乐，平安喜乐，愿你被温柔以待！",
+    templates: tp("圣诞", "圣诞快乐，平安喜乐，愿你被温柔以待！", "祈愿", "平安夜安暖，圣诞日欢愉，愿心愿都成真！", "朋友", "圣诞快乐！愿你的日子有糖有光有惊喜～", "甜蜜", "初雪落无声，圣诞有你在，岁岁都欢喜。", "简单", "圣诞快乐，愿所有美好都如期而至！"),
+    cardName: "一封会下雪的贺笺", sheetWord: "圣诞", fileWord: "圣诞祝福",
+    hub: { c1: "#0d2b50", c2: "#081c36", c3: "#040f20", accent: "#ffe08a" },
+    ui: { "--red": "#1c6b4c", "--p1": "#f9fbf6", "--p2": "#eef4ea", "--p3": "#dfeadd", "--eyebrow-c": "rgba(60,110,90,.82)", "--msg-c": "#1f332b", "--line-c": "rgba(90,140,118,.5)", "--line-c2": "rgba(90,140,118,.36)", "--mark-c": "rgba(200,70,60,.9)", "--bar-bg": "rgba(5,18,38,.78)", "--bar-line": "rgba(255,220,150,.26)", "--bar-fg": "rgba(236,244,250,.9)", "--bar-hi": "rgba(255,210,130,.16)", "--bar-primary": "rgba(232,86,74,.96)", "--bar-primary-fg": "#fff6ee", "--bar-on": "#ffe08a", "--bar-on-glow": "rgba(255,210,110,.9)", "--rip-c": "rgba(255,240,210,.85)", "--rip-glow": "rgba(160,220,255,.55)", "--gold": "#e8c06a" },
+    paper: ["#f9fbf6", "#eef4ea", "#dfeadd"], titleColor: "#1c6b4c",
+    scene: {
+      type: "themed", sky: ["#030b1f", "#091e40", "#10325c"],
+      glow: [{ x: .78, y: .18, r: .55, c: "#cfe4ff", a: .2 }],
+      stars: 120,
+      clouds: { n: 3, color: "#dbe9ff", a: .08, y: .3 },
+      celestial: { kind: "moon", x: .79, y: .17, r: .075, c1: "#ffffff", c2: "#dbe9f7", halo: "#cfe4ff" },
+      ambient: [
+        { kind: "snow", n: 58, colors: ["#ffffff", "#e6f2ff", "#cfe4ff"], size: [1.4, 4], vy: [.35, .95], a: .85 },
+        { kind: "bokeh", n: 6, colors: ["#ffe08a", "#ff8a7a"], size: [8, 18], vy: [-.1, -.03], a: .07 }
+      ],
+      deco: ["tree", "gifts"],
+      ground: { kind: "snow", layers: [{ c: "#dbe9f7", base: .90, amp: .05, a: .9 }, { c: "#b6d1ec", base: .96, amp: .035, a: .95 }] },
+      burst: { shape: "snow", colors: ["#ffffff", "#ffe08a", "#cfe4ff", "#ff8a7a"], count: 56, glow: "#dbeaff", sound: "jingle" },
+      spell: ["#ffffff", "#ffe08a"], wishColor: "#ffe08a"
+    },
+    emblem: `<svg viewBox="0 0 240 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#ffffff" opacity=".8"><circle cx="28" cy="24" r="1.6"/><circle cx="58" cy="44" r="1.2"/><circle cx="212" cy="30" r="1.5"/><circle cx="196" cy="70" r="1.1"/><circle cx="34" cy="80" r="1.2"/><circle cx="96" cy="22" r="1.1"/></g><g transform="translate(120 86)"><rect x="-6" y="20" width="12" height="18" fill="#6b3f24"/><path d="M0 -48 L30 -8 L18 -8 L42 26 L24 26 L50 58 L-50 58 L-24 26 L-42 26 L-18 -8 L-30 -8 Z" fill="#14513c"/><path d="M0 -48 L26 -12 L18 -8 L38 22 L24 26 L46 52 L-12 52 L-22 26 L-38 22 L-18 -8 Z" fill="#1a6449" opacity=".8"/><path d="M0 -48 L14 -28 C6 -22 -6 -22 -14 -28 Z" fill="#eef7ff" opacity=".85"/><path d="M-22 -2 C-10 -8 8 -8 22 -2 C12 2 -10 2 -22 -2 Z" fill="#eef7ff" opacity=".55"/><path d="M-34 34 C-18 27 16 27 34 34 C18 39 -16 39 -34 34 Z" fill="#eef7ff" opacity=".5"/><g fill="#ffd45c"><circle cx="-12" cy="0" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="-16" cy="32" r="2.4"/><circle cx="18" cy="42" r="2.4"/><circle cx="-2" cy="26" r="2"/><circle cx="6" cy="-14" r="2.2"/></g><g fill="#ff6b5e"><circle cx="8" cy="-4" r="2"/><circle cx="-12" cy="16" r="2"/><circle cx="22" cy="28" r="2.1"/><circle cx="-24" cy="44" r="2.1"/><circle cx="-4" cy="46" r="2"/></g><g fill="#8fd8ff"><circle cx="-2" cy="-24" r="2"/><circle cx="14" cy="24" r="2"/><circle cx="-26" cy="24" r="2"/><circle cx="2" cy="8" r="2.1"/></g><path d="M0 -62 L4 -50 L17 -49 L7 -41 L10 -29 L0 -36 L-10 -29 L-7 -41 L-17 -49 L-4 -50 Z" fill="#ffe08a"/></g><g transform="translate(42 104)"><rect x="0" y="0" width="26" height="20" rx="2" fill="#c94a3e"/><rect x="11" y="0" width="4" height="20" fill="#ffe08a"/><rect x="0" y="8" width="26" height="4" fill="#ffe08a"/><path d="M8 -2 C4 -10 12 -12 13 -4 C14 -12 22 -10 18 -2 Z" fill="#ffe08a"/></g><g transform="translate(196 108)"><rect x="0" y="0" width="22" height="17" rx="2" fill="#2f7a5e"/><rect x="9" y="0" width="4" height="17" fill="#ffe08a"/><rect x="0" y="6" width="22" height="4" fill="#ffe08a"/></g></svg>`
+  }
+];
+const FEST_BY_ID = {};
+FEST_DEFS.forEach(f => { FEST_BY_ID[f.id] = f; });
+
+function makeYMD(y, m, d){ return new Date(y, m - 1, d); }
+function festDate(f, y){
+  try{
+    if (f.date.kind === "solar") return makeYMD(y, f.date.m, f.date.d);
+    if (f.date.kind === "lunar"){
+      const row = LUNAR_TABLE[String(y)];
+      if (!row || !row[f.date.key]) return null;
+      const [mm, dd] = row[f.date.key].split("-").map(Number);
+      return makeYMD(y, mm, dd);
+    }
+    if (f.date.kind === "nth"){
+      const first = makeYMD(y, f.date.m, 1);
+      const off = (f.date.wd - first.getDay() + 7) % 7;
+      return makeYMD(y, f.date.m, 1 + off + 7 * (f.date.nth - 1));
+    }
+  }catch(e){}
+  return null;
+}
+function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function daysBetween(a, b){ return Math.round((startOfDay(a) - startOfDay(b)) / 86400000); }
+function findActiveFestival(now){
+  now = now || new Date();
+  const y = now.getFullYear();
+  let best = null;
+  for (let yy = y - 1; yy <= y + 1; yy++){
+    for (const f of FEST_DEFS){
+      const d = festDate(f, yy);
+      if (!d) continue;
+      const diff = daysBetween(now, d); // 今天 - 节日：负=节前，正=节后
+      if (diff >= -2 && diff <= 2){
+        const cand = { theme: f, date: d, diff: diff };
+        // 窗口重叠时，日期更晚的「新节日」接替旧节日
+        if (!best || d > best.date) best = cand;
+      }
+    }
+  }
+  return best;
+}
+function festListOfYear(year){
+  const arr = [];
+  for (const f of FEST_DEFS){
+    const d = festDate(f, year);
+    if (d) arr.push({ theme: f, date: d, diff: daysBetween(new Date(), d) });
+  }
+  arr.sort((a, b) => a.date - b.date);
+  return arr;
+}
+function fmtCnDate(d){
+  const wd = "日一二三四五六"[d.getDay()];
+  return `${d.getMonth() + 1} 月 ${d.getDate()} 日 · 周${wd}`;
+}
+const YEAR_CN = y => String(y).split("").map(n => "〇一二三四五六七八九"[+n]).join("");
+
+const APP_MODE_RES = (function(){
+  let forced = null, hasCardParams = false;
+  try{
+    const q = new URLSearchParams(location.search);
+    forced = q.get("f");
+    hasCardParams = ["m", "t", "k", "s", "msg", "to", "from"].some(k => q.has(k));
+  }catch(e){}
+  const active = findActiveFestival(new Date());
+  if (forced === "hub") return { mode: "hub", theme: FEST_BY_ID.newyear, preview: false, active, cardOnly: false };
+  if (forced && FEST_BY_ID[forced]){
+    const th = FEST_BY_ID[forced];
+    return { mode: "theme", theme: th, preview: !(active && active.theme.id === th.id), active, cardOnly: false };
+  }
+  if (active) return { mode: "theme", theme: active.theme, preview: false, active, cardOnly: false };
+  if (hasCardParams) return { mode: "theme", theme: FEST_BY_ID.newyear, preview: false, active: null, cardOnly: true };
+  return { mode: "hub", theme: FEST_BY_ID.newyear, preview: false, active: null, cardOnly: false };
+})();
+let APP_MODE = APP_MODE_RES.mode;
+let THEME = APP_MODE_RES.theme;
+let PREVIEW = APP_MODE_RES.preview;
+let ACTIVE_FEST = APP_MODE_RES.active;
+let CARD_ONLY = APP_MODE_RES.cardOnly;
+if (APP_MODE === "theme"){
+  DEFAULTS.msg = THEME.msg;
+  TEMPLATES = THEME.templates;
+}
+
 let CFG = readConfig();
 
 function setMetaContent(sel, val){
@@ -594,6 +1065,8 @@ function setMetaContent(sel, val){
 function renderConfig(cfg, opts){
   opts = opts || {};
   CFG = cfg;
+  const th = THEME || FEST_BY_ID.newyear;
+  const isNY = th.id === "newyear";
   $("#toName").textContent = cfg.to;
   $("#msgText").textContent = cfg.msg;
   const fromEl = $("#fromName");
@@ -602,9 +1075,16 @@ function renderConfig(cfg, opts){
   $("#sealText").textContent = sealChars || "福";
   $(".seal").style.setProperty("--seal-fs", (sealChars.length >= 3 ? 12 : sealChars.length === 2 ? 15 : 17) + "px");
   const y = nextYear();
-  $("#eyebrow").textContent = `${String(y).split("").map(n => "〇一二三四五六七八九"[+n]).join("")} · 岁次${ganzhi(y)}`;
-  const title = `致 ${cfg.to} · 新年快乐`;
-  const desc = `${cfg.msg}—— ${cfg.from} 写给 ${cfg.to} 的一封会放烟花的贺笺`;
+  const eyebrow = $("#eyebrow");
+  if (eyebrow) eyebrow.textContent = isNY
+    ? `${YEAR_CN(y)} · 岁次${ganzhi(y)}`
+    : (th.eyebrowTxt || `${th.name} · ${th.tagline}`);
+  const h1 = $("#letter h1");
+  if (h1) h1.textContent = th.title;
+  const mark = document.querySelector(".divider span");
+  if (mark) mark.textContent = th.mark;
+  const title = `致 ${cfg.to} · ${th.title}`;
+  const desc = `${cfg.msg}—— ${cfg.from} 写给 ${cfg.to} 的${th.cardName}`;
   document.title = title;
   setMetaContent('meta[name="description"]', desc);
   setMetaContent('meta[property="og:title"]', title);
@@ -613,6 +1093,7 @@ function renderConfig(cfg, opts){
   setMetaContent('meta[name="twitter:description"]', desc);
   setMetaContent('meta[itemprop="name"]', title);
   setMetaContent('meta[itemprop="description"]', desc);
+  setMetaContent('meta[property="og:site_name"]', `${th.name}贺笺`);
   const link = opts.link || buildLocalLink(cfg);
   const shown = opts.keepUrl ? location.href : link;
   if (!opts.keepUrl){
@@ -908,6 +1389,63 @@ const Fx = {
     const src = ctx.createBufferSource(); src.buffer = this.noise(0.55);
     src.connect(bp); bp.connect(g); g.connect(out);
     src.start(t);
+  },
+  /* 节日主题的合成柔音（不依赖 SND_SRC 解码） */
+  tone(freq, opt){
+    if (!this.on) return;
+    const ctx = this.ensure(); if (!ctx) return;
+    opt = opt || {};
+    const t = ctx.currentTime + (opt.delay || 0);
+    const out = this.out(opt.pan || 0); if (!out) return;
+    const dur = opt.dur || .8;
+    const osc = ctx.createOscillator();
+    osc.type = opt.type || "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    if (opt.to) osc.frequency.exponentialRampToValueAtTime(opt.to, t + dur * .6);
+    const g = ctx.createGain();
+    const vol = opt.vol == null ? .08 : opt.vol;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g); g.connect(out);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  },
+  spook(pan){
+    if (!this.on) return;
+    const ctx = this.ensure(); if (!ctx) return;
+    const t = ctx.currentTime;
+    const out = this.out(pan || 0); if (!out) return;
+    const osc = ctx.createOscillator(); osc.type = "sine";
+    osc.frequency.setValueAtTime(220, t);
+    osc.frequency.exponentialRampToValueAtTime(520, t + 0.28);
+    osc.frequency.exponentialRampToValueAtTime(300, t + 0.62);
+    const lfo = ctx.createOscillator(); lfo.type = "sine"; lfo.frequency.setValueAtTime(7.5, t);
+    const lfg = ctx.createGain(); lfg.gain.value = 18;
+    lfo.connect(lfg); lfg.connect(osc.frequency);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(.09, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.66);
+    osc.connect(g); g.connect(out);
+    osc.start(t); lfo.start(t); osc.stop(t + 0.7); lfo.stop(t + 0.7);
+  },
+  themeSound(name, pan){
+    if (!this.on) return;
+    const ctx = this.ensure(); if (!ctx) return;
+    pan = pan || 0;
+    const T = (f, o) => this.tone(f, Object.assign({ pan: pan }, o || {}));
+    switch (name){
+      case "heart": T(784, { type: "sine", dur: .9, vol: .09 }); T(1175, { type: "sine", dur: .9, vol: .07, delay: .09 }); T(1568, { type: "sine", dur: 1.1, vol: .05, delay: .18 }); break;
+      case "lantern": T(659, { type: "triangle", dur: 1.0, vol: .08 }); T(988, { type: "triangle", dur: 1.0, vol: .06, delay: .1 }); break;
+      case "water": T(392, { type: "sine", dur: .8, vol: .10 }); T(587, { type: "sine", dur: .7, vol: .06, delay: .08 }); break;
+      case "star": T(1318, { type: "sine", dur: .8, vol: .06 }); T(1760, { type: "sine", dur: .9, vol: .05, delay: .07 }); T(2637, { type: "sine", dur: 1.0, vol: .03, delay: .14 }); break;
+      case "pluck": T(523, { type: "triangle", dur: .9, vol: .09 }); T(784, { type: "sine", dur: .9, vol: .06, delay: .06 }); T(1046, { type: "sine", dur: 1.0, vol: .04, delay: .12 }); break;
+      case "warm": T(440, { type: "triangle", dur: 1.0, vol: .09 }); T(660, { type: "sine", dur: 1.0, vol: .06, delay: .08 }); break;
+      case "jingle": T(1318, { type: "triangle", dur: .5, vol: .07 }); T(1568, { type: "triangle", dur: .5, vol: .07, delay: .08 }); T(1976, { type: "triangle", dur: .5, vol: .06, delay: .16 }); T(2637, { type: "triangle", dur: .8, vol: .05, delay: .24 }); break;
+      case "spell": T(1046, { type: "sine", dur: 1.2, vol: .05 }); T(1568, { type: "sine", dur: 1.2, vol: .04, delay: .1 }); break;
+      case "spook": this.spook(pan); break;
+      default: T(880, { type: "triangle", dur: .8, vol: .07 });
+    }
   }
 };
 
@@ -1640,7 +2178,879 @@ const FW = (function(){
     if (!reduced) salvo();
     autoStart();
   }
-  return { boot, bind, launch, pop, sparklerStart, sparklerMove, sparklerEnd, spell, releaseLantern, salvo, get size(){ return { W, H }; } };
+  function setPalette(list){
+    if (!Array.isArray(list) || !list.length) return;
+    PALETTE.length = 0;
+    list.forEach(p => PALETTE.push(p));
+  }
+  return { boot, bind, launch, pop, sparklerStart, sparklerMove, sparklerEnd, spell, releaseLantern, salvo, setPalette, get size(){ return { W, H }; } };
+})();
+
+/* =========================================================
+   2.5 节日画布场景：ART 绘图工具 + TS 引擎
+   ========================================================= */
+const ART = (function(){
+  const rgba = (hex, a) => {
+    const h = String(hex || "#ffffff").replace("#", "");
+    const full = h.length === 3 ? h.replace(/(.)/g, "$1$1") : h;
+    const n = parseInt(full, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
+  };
+  const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  function heart(g, x, y, s, rot){
+    g.save(); g.translate(x, y); if (rot) g.rotate(rot);
+    g.beginPath();
+    g.moveTo(0, s * 0.36);
+    g.bezierCurveTo(-s * 1.08, -s * 0.28, -s * 0.62, -s * 1.06, 0, -s * 0.44);
+    g.bezierCurveTo(s * 0.62, -s * 1.06, s * 1.08, -s * 0.28, 0, s * 0.36);
+    g.closePath(); g.fill(); g.restore();
+  }
+  function star4(g, x, y, s, rot){
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    g.beginPath();
+    for (let i = 0; i < 8; i++){
+      const a = i * Math.PI / 4, r = i % 2 === 0 ? s : s * 0.32;
+      const px = Math.cos(a) * r, py = Math.sin(a) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath(); g.fill(); g.restore();
+  }
+  function star5(g, x, y, s, rot){
+    g.save(); g.translate(x, y); if (rot) g.rotate(rot);
+    g.beginPath();
+    for (let i = 0; i < 10; i++){
+      const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 === 0 ? s : s * 0.45;
+      const px = Math.cos(a) * r, py = Math.sin(a) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath(); g.fill(); g.restore();
+  }
+  function leaf(g, x, y, s, rot){
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    g.beginPath();
+    g.moveTo(0, -s);
+    g.bezierCurveTo(s * 0.52, -s * 0.45, s * 0.42, s * 0.5, 0, s);
+    g.bezierCurveTo(-s * 0.42, s * 0.5, -s * 0.52, -s * 0.45, 0, -s);
+    g.closePath(); g.fill(); g.restore();
+  }
+  function maple(g, x, y, s, rot){
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    g.beginPath();
+    for (let i = 0; i < 10; i++){
+      const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 === 0 ? s : s * 0.4;
+      const px = Math.cos(a) * r, py = Math.sin(a) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath(); g.fill();
+    g.strokeStyle = g.fillStyle; g.lineWidth = Math.max(1, s * 0.14); g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, s * 0.5); g.lineTo(0, s * 1.1); g.stroke();
+    g.restore();
+  }
+  function snow(g, x, y, s, rot){
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    g.lineWidth = Math.max(0.9, s * 0.16); g.lineCap = "round";
+    for (let i = 0; i < 3; i++){
+      g.rotate(Math.PI / 3);
+      g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.stroke();
+      g.beginPath(); g.moveTo(s * 0.5, 0); g.lineTo(s * 0.72, -s * 0.3); g.stroke();
+      g.beginPath(); g.moveTo(s * 0.5, 0); g.lineTo(s * 0.72, s * 0.3); g.stroke();
+    }
+    g.restore();
+  }
+  function bat(g, x, y, s, flap){
+    g.save(); g.translate(x, y);
+    const w = s * 1.55;
+    g.beginPath();
+    g.moveTo(0, -s * 0.1);
+    g.quadraticCurveTo(-w * 0.45, -s * (0.7 + flap * 0.5), -w, -s * 0.05);
+    g.quadraticCurveTo(-w * 0.68, s * 0.02, -w * 0.52, s * 0.32);
+    g.quadraticCurveTo(-w * 0.34, s * 0.14, -w * 0.16, s * 0.42);
+    g.quadraticCurveTo(-w * 0.06, s * 0.26, 0, s * 0.36);
+    g.quadraticCurveTo(w * 0.06, s * 0.26, w * 0.16, s * 0.42);
+    g.quadraticCurveTo(w * 0.34, s * 0.14, w * 0.52, s * 0.32);
+    g.quadraticCurveTo(w * 0.68, s * 0.02, w, -s * 0.05);
+    g.quadraticCurveTo(w * 0.45, -s * (0.7 + flap * 0.5), 0, -s * 0.1);
+    g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-s * 0.14, -s * 0.12); g.lineTo(-s * 0.22, -s * 0.42); g.lineTo(-s * 0.02, -s * 0.18); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(s * 0.14, -s * 0.12); g.lineTo(s * 0.22, -s * 0.42); g.lineTo(s * 0.02, -s * 0.18); g.closePath(); g.fill();
+    g.restore();
+  }
+  function skyL(g, x, y, s, col, time){
+    g.save(); g.translate(x, y);
+    const glow = g.createRadialGradient(0, -s * 1.5, 0, 0, -s * 1.5, s * 5);
+    glow.addColorStop(0, rgba(col, .32)); glow.addColorStop(1, rgba(col, 0));
+    g.fillStyle = glow; g.beginPath(); g.arc(0, -s * 1.5, s * 5, 0, 6.283); g.fill();
+    const bg = g.createLinearGradient(0, -s * 3, 0, 0);
+    bg.addColorStop(0, "rgba(255,240,200,.9)"); bg.addColorStop(.45, rgba(col, .95)); bg.addColorStop(1, rgba(col, .55));
+    g.fillStyle = bg;
+    g.beginPath();
+    g.moveTo(-s * .9, 0);
+    g.quadraticCurveTo(-s * 1.25, -s * 2.1, -s * .6, -s * 2.7);
+    g.quadraticCurveTo(0, -s * 3.15, s * .6, -s * 2.7);
+    g.quadraticCurveTo(s * 1.25, -s * 2.1, s * .9, 0);
+    g.closePath(); g.fill();
+    g.fillStyle = "rgba(80,30,10,.5)"; g.beginPath(); g.ellipse(0, 0, s * .72, s * .2, 0, 0, 6.283); g.fill();
+    g.fillStyle = "rgba(255,246,214,.95)"; g.beginPath(); g.ellipse(0, -s * .05, s * .46, s * .12, 0, 0, 6.283); g.fill();
+    g.restore();
+  }
+  function celestial(g, w, h, c, time){
+    if (!c) return;
+    const cx = w * c.x, cy = h * c.y, r = Math.min(w, h) * c.r;
+    if (c.kind === "heart"){
+      const pulse = 1 + Math.sin(time * 1.6) * .045;
+      const s = r * 1.05 * pulse;
+      g.save();
+      const halo = g.createRadialGradient(cx, cy, s * .2, cx, cy, s * 3.4);
+      halo.addColorStop(0, rgba("#ff6f9c", .34)); halo.addColorStop(.5, rgba("#ff6f9c", .12)); halo.addColorStop(1, rgba("#ff6f9c", 0));
+      g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, s * 3.4, 0, 6.283); g.fill();
+      g.globalCompositeOperation = "lighter";
+      g.fillStyle = rgba("#ff7fa5", .35); heart(g, cx, cy, s * 1.28, -.06);
+      g.fillStyle = rgba("#ffb3cb", .55); heart(g, cx, cy, s * 1.02, -.06);
+      g.globalCompositeOperation = "source-over";
+      const hg = g.createLinearGradient(cx, cy - s, cx, cy + s);
+      hg.addColorStop(0, "#ffd6e2"); hg.addColorStop(.45, "#ff8fb0"); hg.addColorStop(1, "#e0477c");
+      g.fillStyle = hg; heart(g, cx, cy, s, -.06);
+      g.fillStyle = "rgba(255,255,255,.45)"; heart(g, cx - s * .28, cy - s * .26, s * .22, -.3);
+      for (let i = 0; i < 6; i++){
+        const a = time * .35 + i * 1.047;
+        g.fillStyle = rgba("#fff0f5", .55 + .3 * Math.sin(time * 2 + i));
+        star4(g, cx + Math.cos(a) * s * 1.9, cy + Math.sin(a) * s * 0.8, 2.4 + (i % 2), a);
+      }
+      g.restore();
+      return;
+    }
+    g.save();
+    const haloR = r * (c.kind === "sun" ? 4.2 : 3.1);
+    const halo = g.createRadialGradient(cx, cy, r * .45, cx, cy, haloR);
+    const hc = c.halo || c.c2 || "#ffe3a8";
+    halo.addColorStop(0, rgba(hc, c.kind === "sun" ? .46 : .30));
+    halo.addColorStop(.45, rgba(hc, .11));
+    halo.addColorStop(1, rgba(hc, 0));
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, haloR, 0, 6.283); g.fill();
+    const body = g.createRadialGradient(cx - r * .34, cy - r * .4, r * .08, cx, cy, r);
+    body.addColorStop(0, c.c1 || "#fffdf4");
+    body.addColorStop(.62, c.c2 || "#f5e2b8");
+    body.addColorStop(1, c.c3 || c.c2 || "#e2c58f");
+    g.fillStyle = body; g.beginPath(); g.arc(cx, cy, r, 0, 6.283); g.fill();
+    if (c.craters){
+      g.fillStyle = "rgba(150,96,36,.22)";
+      [[-.32, -.22, .20], [.26, .1, .24], [-.08, .36, .15], [.34, -.36, .1]].forEach(([dx, dy, rr]) => {
+        g.beginPath(); g.arc(cx + dx * r, cy + dy * r, rr * r, 0, 6.283); g.fill();
+      });
+    }
+    if (c.rabbit){
+      const s = r * .62;
+      g.save(); g.translate(cx - r * .14, cy + r * .40); g.fillStyle = "rgba(150,104,48,.42)";
+      g.beginPath(); g.ellipse(0, 0, s * .62, s * .72, -.15, 0, 6.283); g.fill();
+      g.beginPath(); g.arc(s * .36, -s * .62, s * .34, 0, 6.283); g.fill();
+      g.beginPath(); g.ellipse(s * .26, -s * 1.14, s * .10, s * .38, -.16, 0, 6.283); g.fill();
+      g.beginPath(); g.ellipse(s * .48, -s * 1.10, s * .10, s * .36, .12, 0, 6.283); g.fill();
+      g.beginPath(); g.arc(-s * .54, s * .36, s * .2, 0, 6.283); g.fill();
+      g.restore();
+    }
+    g.restore();
+  }
+  function milky(g, w, h, m, time){
+    g.save(); g.translate(w * .5, h * (m.y || .32)); g.rotate(m.angle || -.42);
+    const L = Math.hypot(w, h) * .85, bw = Math.min(w, h) * (m.width || .16);
+    const lg = g.createLinearGradient(-L, 0, L, 0);
+    lg.addColorStop(0, "rgba(140,130,255,0)"); lg.addColorStop(.3, "rgba(150,140,255,.10)"); lg.addColorStop(.52, "rgba(220,210,255,.20)"); lg.addColorStop(.74, "rgba(160,150,255,.10)"); lg.addColorStop(1, "rgba(140,130,255,0)");
+    g.fillStyle = lg; g.fillRect(-L, -bw / 2, 2 * L, bw);
+    const span = bw * 1.15;
+    for (let i = 0; i < 320; i++){
+      const x = (rnd(i * 1.7) * 2 - 1) * L;
+      const y = (rnd(i * 2.3 + 9) - .5) * span;
+      const a = .18 + rnd(i * 3.1) * .6;
+      const tw = .65 + .35 * Math.sin(time * (1 + rnd(i * 5)) + i);
+      g.fillStyle = `rgba(232,228,255,${(a * tw).toFixed(3)})`;
+      g.beginPath(); g.arc(x, y, .6 + rnd(i * 7.7) * 1.3, 0, 6.283); g.fill();
+    }
+    g.restore();
+  }
+  function bridge(g, w, h, time){
+    const p0 = { x: w * .14, y: h * .19 }, p1 = { x: w * .5, y: h * .045 }, p2 = { x: w * .86, y: h * .19 };
+    g.save();
+    const grad = g.createLinearGradient(p0.x, 0, p2.x, 0);
+    grad.addColorStop(0, "rgba(255,230,168,.15)"); grad.addColorStop(.5, "rgba(230,220,255,.55)"); grad.addColorStop(1, "rgba(255,230,168,.15)");
+    g.strokeStyle = grad; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(p0.x, p0.y); g.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); g.stroke();
+    const n = 13;
+    for (let i = 0; i < n; i++){
+      const t = (i + .5) / n, u = 1 - t;
+      const x = u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x;
+      const y = u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y + Math.sin(time * 2 + i * 1.3) * 2;
+      const flap = Math.sin(time * 7 + i * 1.9) * 3.2;
+      g.strokeStyle = "rgba(235,228,255,.9)"; g.lineWidth = 1.6; g.lineCap = "round";
+      g.beginPath(); g.moveTo(x - 6, y - flap); g.quadraticCurveTo(x - 2, y - flap * .4, x, y); g.quadraticCurveTo(x + 2, y - flap * .4, x + 6, y - flap); g.stroke();
+    }
+    [[p0.x, p0.y], [p2.x, p2.y]].forEach(([x, y], i) => {
+      const tw = .7 + .3 * Math.sin(time * 2.4 + i * 2);
+      const hg = g.createRadialGradient(x, y, 0, x, y, 30 * tw);
+      hg.addColorStop(0, rgba("#ffe6a8", .6)); hg.addColorStop(1, rgba("#ffe6a8", 0));
+      g.fillStyle = hg; g.beginPath(); g.arc(x, y, 30 * tw, 0, 6.283); g.fill();
+      g.fillStyle = rgba("#fff8e8", .95); star4(g, x, y, 9 * tw, time * .4);
+    });
+    g.restore();
+  }
+  function heartNebula(g, w, h, time){
+    const cx = w * .79, cy = h * .17, s = Math.min(w, h) * .075 * (1 + Math.sin(time * 1.4) * .05);
+    g.save();
+    const halo = g.createRadialGradient(cx, cy, s * .2, cx, cy, s * 3.6);
+    halo.addColorStop(0, "rgba(255,120,170,.26)"); halo.addColorStop(.55, "rgba(255,120,170,.08)"); halo.addColorStop(1, "rgba(255,120,170,0)");
+    g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, s * 3.6, 0, 6.283); g.fill();
+    for (let i = 0; i < 44; i++){
+      const a = i / 44 * 6.283;
+      const hx = 16 * Math.pow(Math.sin(a), 3);
+      const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+      const px = cx + hx * s * .075 + Math.sin(time + i) * 1.2;
+      const py = cy + hy * s * .075 + Math.cos(time * 1.2 + i) * 1.2;
+      g.fillStyle = rgba(i % 3 ? "#ffc2d6" : "#fff0f5", .55 + .35 * Math.sin(time * 2 + i));
+      g.beginPath(); g.arc(px, py, 1.1 + (i % 3) * .35, 0, 6.283); g.fill();
+    }
+    g.fillStyle = "rgba(255,143,176,.75)"; heart(g, cx, cy, s * .62, -.06);
+    g.fillStyle = "rgba(255,220,232,.5)"; heart(g, cx - s * .16, cy - s * .14, s * .16, -.3);
+    g.restore();
+  }
+  function clouds(g, w, h, cfg, time){
+    const n = cfg.n || 3;
+    for (let i = 0; i < n; i++){
+      const cy = h * (cfg.y + (rnd(i + 3) - .5) * .12);
+      const span = w + 420;
+      const cx = ((time * (5 + i * 2) + i * 173 + rnd(i) * span) % span) - 200;
+      const s = (0.7 + rnd(i * 3.1) * .7) * Math.min(w, h) * .16;
+      g.save(); g.fillStyle = rgba(cfg.color || "#dbe6ff", cfg.a || .1);
+      g.beginPath(); g.ellipse(cx, cy, s * 1.6, s * .42, 0, 0, 6.283); g.fill();
+      g.beginPath(); g.ellipse(cx - s * .55, cy - s * .16, s * .72, s * .36, 0, 0, 6.283); g.fill();
+      g.beginPath(); g.ellipse(cx + s * .5, cy - s * .22, s * .86, s * .42, 0, 0, 6.283); g.fill();
+      g.restore();
+    }
+  }
+  function hills(g, w, h, cfg, time){
+    const layers = cfg.layers || [];
+    layers.forEach((L, li) => {
+      const base = h * L.base, amp = h * L.amp, seed = li * 2.1 + .7;
+      g.save(); g.globalAlpha = L.a == null ? 1 : L.a; g.fillStyle = L.c;
+      g.beginPath(); g.moveTo(0, h);
+      const step = Math.max(8, w / 90);
+      for (let x = 0; x <= w + step; x += step){
+        const y = base - amp * (Math.sin(x * 0.0048 + seed) * .62 + Math.sin(x * 0.011 + seed * 2.3) * .38);
+        if (x === 0) g.lineTo(0, y); else g.lineTo(x, y);
+      }
+      g.lineTo(w, h); g.closePath(); g.fill();
+      g.restore();
+    });
+    if (cfg.kind === "snow"){
+      g.save(); g.globalAlpha = .22; g.fillStyle = "#ffffff";
+      const base = h * .905, amp = h * .05, step = Math.max(8, w / 80);
+      g.beginPath(); g.moveTo(0, h);
+      for (let x = 0; x <= w + step; x += step){
+        const y = base - amp * Math.sin(x * 0.005 + 1.3);
+        if (x === 0) g.lineTo(0, y); else g.lineTo(x, y);
+      }
+      g.lineTo(w, h); g.closePath(); g.fill(); g.restore();
+    }
+  }
+  function waves(g, w, h, time){
+    const sets = [
+      { base: .80, amp: .018, sp: .8, c: "rgba(28,128,108,.42)" },
+      { base: .855, amp: .014, sp: 1.1, c: "rgba(16,88,78,.62)" },
+      { base: .91, amp: .011, sp: 1.4, c: "rgba(7,48,44,.85)" }
+    ];
+    sets.forEach((s, li) => {
+      g.save(); g.fillStyle = s.c;
+      const step = Math.max(8, w / 70);
+      const yAt = x => h * s.base + h * s.amp * Math.sin(x * 0.012 + time * s.sp + li * 1.6) + h * s.amp * .45 * Math.sin(x * 0.031 - time * s.sp * .7 + li);
+      g.beginPath(); g.moveTo(0, h);
+      for (let x = 0; x <= w + step; x += step){ const y = yAt(x); if (x === 0) g.lineTo(0, y); else g.lineTo(x, y); }
+      g.lineTo(w, h); g.closePath(); g.fill(); g.restore();
+      g.save(); g.strokeStyle = "rgba(180,245,220,.22)"; g.lineWidth = 1.2;
+      g.beginPath();
+      for (let x = 0; x <= w + step; x += step){ const y = yAt(x); if (x === 0) g.moveTo(0, y); else g.lineTo(x, y); }
+      g.stroke(); g.restore();
+    });
+  }
+  function boat(g, w, h, time){
+    const S = Math.max(.5, Math.min(1.05, w / 880));
+    const bx = w * (.5 + .31 * Math.sin(time * .14));
+    const by = h * .815 + Math.sin(time * 1.5) * 3;
+    g.save(); g.translate(bx, by); g.scale(S, S);
+    g.strokeStyle = "rgba(255,220,160,.7)"; g.lineWidth = 2; g.beginPath(); g.moveTo(18, -12); g.lineTo(18, -76); g.stroke();
+    const fl = Math.sin(time * 3.2) * 4;
+    g.fillStyle = "#d8392a";
+    g.beginPath(); g.moveTo(18, -74); g.quadraticCurveTo(34, -70 + fl, 48, -60); g.quadraticCurveTo(32, -58 - fl, 18, -52); g.closePath(); g.fill();
+    g.fillStyle = "#134a42";
+    g.beginPath();
+    g.moveTo(-168, 8);
+    g.quadraticCurveTo(-138, 40, -54, 40);
+    g.lineTo(108, 40);
+    g.quadraticCurveTo(156, 36, 186, 2);
+    g.quadraticCurveTo(118, 18, 4, 16);
+    g.quadraticCurveTo(-104, 18, -168, 8);
+    g.closePath(); g.fill();
+    g.strokeStyle = "rgba(232,176,74,.85)"; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(-164, 9); g.quadraticCurveTo(-104, 19, 4, 17); g.quadraticCurveTo(118, 19, 184, 4); g.stroke();
+    g.strokeStyle = "#d8392a"; g.lineWidth = 6; g.lineCap = "round";
+    g.beginPath(); g.moveTo(-164, 10); g.bezierCurveTo(-196, 0, -202, -34, -176, -38); g.bezierCurveTo(-160, -40, -154, -24, -166, -20); g.stroke();
+    g.fillStyle = "#c8412b";
+    g.beginPath();
+    g.moveTo(162, 20);
+    g.quadraticCurveTo(192, 8, 200, -26);
+    g.quadraticCurveTo(204, -46, 224, -50);
+    g.quadraticCurveTo(244, -52, 248, -36);
+    g.lineTo(232, -30);
+    g.quadraticCurveTo(244, -26, 238, -14);
+    g.quadraticCurveTo(218, -14, 208, -4);
+    g.quadraticCurveTo(196, 14, 182, 28);
+    g.closePath(); g.fill();
+    g.strokeStyle = "#e8b04a"; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(216, -46); g.quadraticCurveTo(222, -62, 236, -64); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.moveTo(244, -30); g.quadraticCurveTo(258, -22, 252, -10); g.stroke();
+    g.fillStyle = "#ffe6a8"; g.beginPath(); g.arc(226, -34, 3.4, 0, 6.283); g.fill();
+    g.fillStyle = "#3a1206"; g.beginPath(); g.arc(227, -34, 1.5, 0, 6.283); g.fill();
+    for (let i = 0; i < 8; i++){
+      const px = -120 + i * 27;
+      const row = Math.sin(time * 4.4 + i * .5);
+      g.strokeStyle = "rgba(255,214,140,.9)"; g.lineWidth = 3; g.lineCap = "round";
+      g.beginPath(); g.moveTo(px + 4, -6); g.lineTo(px + 22 + row * 8, 20); g.stroke();
+      g.fillStyle = "#ffe6c8"; g.beginPath(); g.arc(px, -10, 6, 0, 6.283); g.fill();
+      g.fillStyle = "rgba(200,65,43,.9)"; g.beginPath(); g.arc(px - 1, -16, 3.6, 0, 6.283); g.fill();
+    }
+    g.restore();
+    g.save(); g.strokeStyle = "rgba(210,255,235,.5)"; g.lineWidth = 2;
+    g.beginPath(); g.ellipse(bx, by + 44 * S, 176 * S, 10 * S, 0, 0, 6.283); g.stroke(); g.restore();
+  }
+  function hangingLantern(g, y, wl, time, i){
+    g.save(); g.translate(0, 0); g.rotate(Math.sin(time * 1.2 + i * 1.4) * .075);
+    g.strokeStyle = "rgba(255,214,150,.45)"; g.lineWidth = 1.3;
+    g.beginPath(); g.moveTo(0, -4); g.lineTo(0, y - wl * .58); g.stroke();
+    const gg = g.createRadialGradient(0, y, wl * .2, 0, y, wl * 3.1);
+    gg.addColorStop(0, "rgba(255,120,70,.34)"); gg.addColorStop(.5, "rgba(255,100,60,.12)"); gg.addColorStop(1, "rgba(255,90,50,0)");
+    g.fillStyle = gg; g.beginPath(); g.arc(0, y, wl * 3.1, 0, 6.283); g.fill();
+    g.fillStyle = "#e8bd6e"; g.fillRect(-wl * .3, y - wl * 1.18 * .58, wl * .6, wl * .14); g.fillRect(-wl * .26, y + wl * 1.18 * .44, wl * .52, wl * .13);
+    const h = wl * 1.18;
+    const body = g.createRadialGradient(-wl * .22, y - h * .2, wl * .08, 0, y, wl * .95);
+    body.addColorStop(0, "#ff8a62"); body.addColorStop(.45, "#d8392a"); body.addColorStop(1, "#8f1a12");
+    g.fillStyle = body; g.beginPath(); g.ellipse(0, y, wl * .64, h * .52, 0, 0, 6.283); g.fill();
+    g.strokeStyle = "rgba(110,20,12,.4)"; g.lineWidth = 1.2;
+    for (const k of [-.36, 0, .36]){
+      g.beginPath(); g.ellipse(k * wl * .5, y, wl * .68 * Math.max(.2, 1 - Math.abs(k)), h * .5, 0, 0, 6.283); g.stroke();
+    }
+    g.fillStyle = "rgba(255,214,150,.35)"; g.beginPath(); g.ellipse(-wl * .12, y - h * .05, wl * .16, h * .22, 0, 0, 6.283); g.fill();
+    g.strokeStyle = "rgba(232,90,60,.9)"; g.lineWidth = 2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, y + h * .56); g.lineTo(0, y + h * .95); g.moveTo(-wl * .1, y + h * .56); g.lineTo(-wl * .14, y + h * .86); g.moveTo(wl * .1, y + h * .56); g.lineTo(wl * .14, y + h * .86); g.stroke();
+    g.restore();
+  }
+  function lanternRow(g, w, h, time){
+    const xs = w < 620 ? [.075, .215, .785, .925] : [.06, .175, .30, .70, .825, .94];
+    const wl = Math.max(19, Math.min(34, w * .036));
+    xs.forEach((fx, i) => {
+      const topLen = h * (i % 2 ? .035 : .06) + wl * .4;
+      g.save(); g.translate(w * fx, 0);
+      hangingLantern(g, topLen + wl * .75, wl, time, i);
+      g.restore();
+    });
+  }
+  function pumpkin(g, x, y, r, carved, rot){
+    g.save(); g.translate(x, y); g.rotate(rot || 0);
+    if (carved){
+      const gl = g.createRadialGradient(0, -r * .1, r * .2, 0, -r * .1, r * 3.4);
+      gl.addColorStop(0, "rgba(255,150,50,.34)"); gl.addColorStop(1, "rgba(255,130,40,0)");
+      g.fillStyle = gl; g.beginPath(); g.arc(0, -r * .1, r * 3.4, 0, 6.283); g.fill();
+    }
+    g.fillStyle = "#4f8a4a";
+    g.beginPath(); g.moveTo(-r * .12, -r * .82); g.quadraticCurveTo(0, -r * 1.12, r * .22, -r * 1.02); g.quadraticCurveTo(r * .06, -r * .98, r * .1, -r * .8); g.closePath(); g.fill();
+    [[-.62, .86], [.62, .86], [-.34, .98], [.34, .98]].forEach(([dx, sc], i) => {
+      const lg = g.createRadialGradient(dx * r * .6, -r * .4, r * .1, dx * r, 0, r * 1.05 * sc);
+      lg.addColorStop(0, i < 2 ? "#ffa64d" : "#ff9438"); lg.addColorStop(1, "#b9541a");
+      g.fillStyle = lg; g.beginPath(); g.ellipse(dx * r, r * .04, r * .64 * sc, r * .86 * sc, 0, 0, 6.283); g.fill();
+    });
+    const mg = g.createRadialGradient(-r * .25, -r * .35, r * .1, 0, 0, r * 1.05);
+    mg.addColorStop(0, "#ffb45c"); mg.addColorStop(.55, "#f08a2e"); mg.addColorStop(1, "#c9631f");
+    g.fillStyle = mg; g.beginPath(); g.ellipse(0, 0, r * .68, r, 0, 0, 6.283); g.fill();
+    if (carved){
+      g.fillStyle = "#ffe18a";
+      g.beginPath(); g.moveTo(-r * .42, -r * .22); g.lineTo(-r * .14, -r * .36); g.lineTo(-r * .18, -r * .08); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(r * .42, -r * .22); g.lineTo(r * .14, -r * .36); g.lineTo(r * .18, -r * .08); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(0, r * .06); g.lineTo(-r * .08, r * .22); g.lineTo(r * .08, r * .22); g.closePath(); g.fill();
+      g.beginPath();
+      g.moveTo(-r * .42, r * .38); g.quadraticCurveTo(-r * .2, r * .52, 0, r * .34); g.quadraticCurveTo(r * .2, r * .52, r * .42, r * .38);
+      g.lineTo(r * .32, r * .64); g.lineTo(r * .14, r * .46); g.lineTo(0, r * .66); g.lineTo(-r * .14, r * .46); g.lineTo(-r * .32, r * .64); g.closePath(); g.fill();
+    } else {
+      g.strokeStyle = "rgba(110,50,16,.32)"; g.lineWidth = Math.max(1, r * .045);
+      for (const dx of [-.34, 0, .34]){
+        g.beginPath(); g.moveTo(dx * r, -r * .82); g.quadraticCurveTo(dx * r * 1.35, 0, dx * r, r * .82); g.stroke();
+      }
+      g.fillStyle = "rgba(255,220,150,.28)"; g.beginPath(); g.ellipse(-r * .3, -r * .38, r * .14, r * .3, .5, 0, 6.283); g.fill();
+    }
+    g.restore();
+  }
+  function pumpkins(g, w, h, carved, time){
+    const r1 = Math.max(16, Math.min(40, Math.min(w, h) * .052));
+    const bob = Math.sin(time * 1.4) * 2;
+    pumpkin(g, w * .085 + r1 * .3, h - r1 * 1.15 + bob, r1, carved, -.08);
+    pumpkin(g, w * .92 - r1 * .2, h - r1 * .95 - bob * .6, r1 * .82, carved, .1);
+    if (w > 760) pumpkin(g, w * .2, h - r1 * .85, r1 * .58, carved, .16);
+  }
+  function wheat(g, w, h, time){
+    const bx = w * .93, by = h * .95, S = Math.min(w, h) / 900;
+    for (let k = 0; k < 4; k++){
+      const sw = Math.sin(time * 1.5 + k) * .045;
+      g.save(); g.translate(bx - k * 11 * S, by); g.rotate(-.12 - k * .08 + sw);
+      g.strokeStyle = "#d9a24a"; g.lineWidth = Math.max(1.4, 2.2 * S); g.lineCap = "round";
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -118 * S); g.stroke();
+      g.fillStyle = "#f2c66d";
+      for (let i = 0; i < 9; i++){
+        const yy = -118 * S + i * 9.5 * S;
+        g.beginPath(); g.ellipse(-4 * S, yy, 4.2 * S, 7.5 * S, .55, 0, 6.283); g.fill();
+        g.beginPath(); g.ellipse(4 * S, yy + 3, 4.2 * S, 7.5 * S, -.55, 0, 6.283); g.fill();
+      }
+      g.restore();
+    }
+  }
+  function tree(g, w, h, time){
+    const H = Math.min(h * .30, 220), baseY = h * .935;
+    const cx = w * .115, S = H / 220;
+    const bob = Math.sin(time * 1.1) * 1.5;
+    g.save(); g.translate(cx, baseY + bob); g.scale(S, S);
+    const gl = g.createRadialGradient(0, -110, 10, 0, -110, 170);
+    gl.addColorStop(0, "rgba(255,220,140,.14)"); gl.addColorStop(1, "rgba(255,220,140,0)");
+    g.fillStyle = gl; g.beginPath(); g.arc(0, -110, 170, 0, 6.283); g.fill();
+    g.fillStyle = "#5b3a22"; g.fillRect(-11, -22, 22, 30);
+    const tiers = [[-178, 74, 60], [-128, 82, 84], [-66, 84, 104], [0, 86, 124]];
+    tiers.forEach(([y1, hh, hw]) => {
+      const tg = g.createLinearGradient(-hw, y1 - hh, hw, y1);
+      tg.addColorStop(0, "#1e6b50"); tg.addColorStop(.55, "#14513d"); tg.addColorStop(1, "#0d3a2c");
+      g.fillStyle = tg;
+      g.beginPath();
+      g.moveTo(0, y1 - hh); g.lineTo(hw, y1); g.quadraticCurveTo(hw * .35, y1 - hh * .13, 0, y1 + 4); g.quadraticCurveTo(-hw * .35, y1 - hh * .13, -hw, y1); g.closePath(); g.fill();
+      g.strokeStyle = "rgba(235,247,255,.72)"; g.lineWidth = 4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(-hw * .82, y1 - hh * .2); g.quadraticCurveTo(-hw * .5, y1 - hh * .52, -hw * .12, y1 - hh * .82); g.stroke();
+      g.lineWidth = 2.4; g.beginPath(); g.moveTo(hw * .2, y1 - hh * .76); g.quadraticCurveTo(hw * .5, y1 - hh * .5, hw * .82, y1 - hh * .22); g.stroke();
+    });
+    const tw = .8 + .2 * Math.sin(time * 2.2);
+    const sg = g.createRadialGradient(0, -224, 2, 0, -224, 44 * tw);
+    sg.addColorStop(0, "rgba(255,224,138,.55)"); sg.addColorStop(1, "rgba(255,224,138,0)");
+    g.fillStyle = sg; g.beginPath(); g.arc(0, -224, 44 * tw, 0, 6.283); g.fill();
+    g.fillStyle = "#ffe08a"; star5(g, 0, -224, 19 * tw, 0);
+    const cols = ["#ffd45c", "#ff6b5e", "#8fd8ff", "#ff9fd0", "#fff2d6"];
+    for (let i = 0; i < 26; i++){
+      const yy = -36 - rnd(i * 2.2) * 150;
+      const half = 22 + (-yy) * .56;
+      const xx = (rnd(i * 3.7) * 2 - 1) * half * .86;
+      const blink = .45 + .55 * Math.max(0, Math.sin(time * (1.6 + (i % 3) * .5) + i * 1.7));
+      g.fillStyle = rgba(cols[i % cols.length], blink);
+      g.beginPath(); g.arc(xx, yy, 3 + (i % 3) * .6, 0, 6.283); g.fill();
+      if (blink > .8){ g.fillStyle = rgba(cols[i % cols.length], .16); g.beginPath(); g.arc(xx, yy, 10, 0, 6.283); g.fill(); }
+    }
+    g.restore();
+    const gx = cx + 62 * S, gy = baseY + 2;
+    [[-44, 0, 34, 24, "#c94a3e"], [4, 6, 30, 22, "#2f7a5e"], [-14, 26, 26, 18, "#d9a24a"]].forEach(([dx, dy, bw, bh, c]) => {
+      g.save(); g.translate(gx + dx * S, gy - 24 + dy * S - 8); g.scale(S, S);
+      g.fillStyle = c; roundRect(g, 0, 0, bw, bh, 3); g.fill();
+      g.fillStyle = "#ffe08a"; g.fillRect(bw / 2 - 2.5, 0, 5, bh); g.fillRect(0, bh / 2 - 2.5, bw, 5);
+      g.restore();
+    });
+  }
+  function flower(g, x, y, r, time, i){
+    g.save(); g.translate(x, y); g.rotate(Math.sin(time * .8 + i) * .04);
+    g.fillStyle = "#3f6b32";
+    g.beginPath(); g.ellipse(-r * .8, r * .75, r * .55, r * .22, -.5, 0, 6.283); g.fill();
+    g.beginPath(); g.ellipse(r * .8, r * .82, r * .55, r * .22, .45, 0, 6.283); g.fill();
+    [[24, 1.0, "#e89a2e"], [18, .72, "#ffbe55"], [12, .46, "#ffe6a0"]].forEach(([n, sc, col], li) => {
+      g.fillStyle = col;
+      for (let k = 0; k < n; k++){
+        const a = k / n * 6.283 + li * .18;
+        g.save(); g.rotate(a);
+        g.beginPath(); g.ellipse(0, -r * .62 * sc, r * .15 * sc, r * .44 * sc, 0, 0, 6.283); g.fill();
+        g.restore();
+      }
+    });
+    g.fillStyle = "#c9781e"; g.beginPath(); g.arc(0, 0, r * .2, 0, 6.283); g.fill();
+    g.restore();
+  }
+  function chrys(g, w, h, time){
+    const r = Math.max(20, Math.min(46, Math.min(w, h) * .042));
+    flower(g, w * .095, h - r * 1.25, r, time, 0);
+    flower(g, w * .905, h - r * 1.1, r * .82, time, 2);
+    if (w > 700) flower(g, w * .215, h - r * .72, r * .6, time, 3);
+  }
+  function geese(g, w, h, time){
+    const span = w * .78;
+    const ox = ((w * .12 + time * 3.2) % span) + 10, oy = h * .13;
+    g.save(); g.strokeStyle = "rgba(255,236,210,.78)"; g.lineWidth = 1.7; g.lineCap = "round";
+    const pos = [[0, 0], [18, 8], [36, 16], [54, 24], [16, -8], [32, -16], [48, -24]];
+    pos.forEach(([dx, dy], i) => {
+      const x = ox + dx, y = oy + dy + Math.sin(time * 1.2 + i) * 2;
+      const fl = Math.sin(time * 5.2 + i * 1.1) * 3.4;
+      g.beginPath(); g.moveTo(x - 7, y - fl); g.quadraticCurveTo(x - 2, y - fl * .3, x, y + 1); g.quadraticCurveTo(x + 2, y - fl * .3, x + 7, y - fl); g.stroke();
+    });
+    g.restore();
+  }
+  return { rgba, rnd, heart, star4, star5, leaf, maple, snow, bat, skyL, celestial, milky, bridge, heartNebula, clouds, hills, waves, boat, lanternRow, pumpkins, wheat, tree, chrys, geese };
+})();
+
+const TS = (function(){
+  const cv = $("#fx2"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, DPR = 1, th = null, sc = null, running = false, last = 0, time = 0;
+  let stars = [], ambient = [], bursts = [], rings = [], glyphs = [], wishes = [];
+  let resizeBound = false;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    stars = []; ambient = [];
+    if (!sc) return;
+    const ns = sc.stars == null ? 90 : sc.stars;
+    for (let i = 0; i < ns; i++){
+      stars.push({ x: Math.random() * W, y: Math.random() * H * 0.9, r: .3 + Math.random() * 1.0, a: .12 + Math.random() * .5, sp: .3 + Math.random() * 1.4, ph: Math.random() * 6.283 });
+    }
+    (sc.ambient || []).forEach(cfg => {
+      const n = cfg.n || 10;
+      for (let i = 0; i < n; i++) ambient.push(makeAmbient(cfg));
+    });
+  }
+  function makeAmbient(cfg){
+    const pick = arr => arr[(Math.random() * arr.length) | 0];
+    const rng = (a, b) => a + Math.random() * (b - a);
+    const kind = cfg.kind;
+    const sz = cfg.size || [2, 5];
+    const p = {
+      kind: kind,
+      x: Math.random() * W,
+      y: kind === "bat" ? H * rng(cfg.y ? cfg.y[0] : .06, cfg.y ? cfg.y[1] : .36) : Math.random() * H,
+      size: rng(sz[0], sz[1]),
+      color: pick(cfg.colors || ["#ffffff"]),
+      a: cfg.a == null ? .8 : cfg.a,
+      ph: Math.random() * 6.283,
+      rot: Math.random() * 6.283,
+      vr: rng(-1.4, 1.4),
+      vx: 0, vy: 0, sway: rng(.3, 1.1)
+    };
+    if (kind === "bat"){
+      p.vx = (cfg.vx ? rng(cfg.vx[0], cfg.vx[1]) : .6) * (Math.random() < .5 ? 1 : -1);
+      p.vy = rng(-.05, .05);
+    } else if (kind === "bokeh"){
+      p.vx = rng(-.12, .12); p.vy = cfg.vy ? rng(cfg.vy[0], cfg.vy[1]) : -.08;
+      p.a *= rng(.7, 1.2);
+    } else if (kind === "heart" || kind === "skylantern"){
+      p.vx = rng(-.12, .12); p.vy = cfg.vy ? rng(cfg.vy[0], cfg.vy[1]) : -.3;
+    } else if (kind === "ember" || kind === "spark" || kind === "star"){
+      p.vx = rng(-.14, .14); p.vy = cfg.vy ? rng(cfg.vy[0], cfg.vy[1]) : -.12;
+    } else {
+      p.vx = rng(-.22, .22); p.vy = cfg.vy ? rng(cfg.vy[0], cfg.vy[1]) : rng(.35, .9);
+    }
+    return p;
+  }
+  function init(theme){
+    th = theme; sc = theme.scene;
+    resize();
+    if (!running){ running = true; last = performance.now(); requestAnimationFrame(loop); }
+    if (!resizeBound){ resizeBound = true; window.addEventListener("resize", onResize); }
+  }
+  function onResize(){ if (sc) resize(); }
+
+  function burst(x, y, k, silent){
+    if (!sc) return;
+    k = k || 1;
+    const b = sc.burst || { shape: "orb", colors: ["#ffd27a", "#fff4e2"], count: 56, glow: "#ffcf6b" };
+    const cols = b.colors || ["#ffd27a", "#fff4e2"];
+    const n = Math.round((b.count || 56) * k);
+    rings.push({ x, y, r: 6, life: 1, color: b.glow || cols[0] });
+    for (let i = 0; i < n; i++){
+      const a = Math.random() * 6.283;
+      const sp = (1.1 + Math.pow(Math.random(), .7) * 3.4) * k;
+      bursts.push({
+        shape: b.shape, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        g: (b.shape === "orb" || b.shape === "heart") ? -.018 : .024,
+        drag: .952, life: 1, decay: .008 + Math.random() * .008,
+        size: (b.shape === "bat" ? 5 + Math.random() * 6 : 3.4 + Math.random() * 6) * (0.8 + k * 0.3),
+        rot: a + Math.PI / 2, vr: (Math.random() - .5) * .14, color: cols[(Math.random() * cols.length) | 0],
+        tw: Math.random() < .5, ph: Math.random() * 6.283
+      });
+    }
+    for (let i = 0; i < 20; i++){
+      const a = Math.random() * 6.283, sp = (0.6 + Math.random() * 2.4) * k;
+      bursts.push({ shape: "glow", x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: .012, drag: .95, life: 1, decay: .012 + Math.random() * .01, size: 1.6 + Math.random() * 2.2, rot: 0, vr: 0, color: (i % 3 ? "#fff8ea" : cols[0]), tw: true, ph: Math.random() * 6.283 });
+    }
+    if (!silent){
+      const panX = W ? (x / W - 0.5) * 1.4 : 0;
+      Fx.themeSound(b.sound, panX);
+      haptic(9);
+    }
+  }
+  function salvo(){
+    if (!sc) return;
+    [[0, .22, .16, .9], [260, .78, .14, .8], [560, .5, .26, .95], [900, .3, .34, .7], [1180, .7, .3, .75]].forEach(([d, fx, fy, k]) => {
+      setTimeout(() => { if (sc) burst(W * fx, H * fy, k, d > 0); }, d);
+    });
+  }
+  function spell(text, cx, cy, fs){
+    if (!text || !sc) return;
+    fs = fs || Math.min(W * .16, 170);
+    const paint = () => {
+      if (!sc) return;
+      const off = document.createElement("canvas");
+      off.width = Math.ceil(fs * (text.length + 1)); off.height = Math.ceil(fs * 1.9);
+      const g = off.getContext("2d");
+      g.font = `900 ${fs}px "Noto Serif SC","Songti SC","STSong",serif`;
+      g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+      g.fillText(text, off.width / 2, off.height / 2);
+      const data = g.getImageData(0, 0, off.width, off.height).data;
+      const step = Math.max(2, Math.round(fs / 44));
+      const pts = [];
+      for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step)
+        if (data[(y * off.width + x) * 4 + 3] > 150) pts.push([cx - off.width / 2 + x, cy - off.height / 2 + y]);
+      for (let i = pts.length - 1; i > 0; i--){ const j = (Math.random() * (i + 1)) | 0; const t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
+      const total = pts.length;
+      const want = Math.min(total, Math.max(450, Math.min(2400, Math.round(total * 0.72))));
+      const rBase = Math.max(0.7, Math.min(1.55, fs / 110));
+      const spcols = sc.spell || ["#fff8e4", "#ffd27a"];
+      pts.slice(0, want).forEach(p => {
+        const ang = Math.random() * 6.283, sp = 1.3 + Math.random() * 2.2;
+        const x0 = cx + Math.cos(ang) * 26, y0 = cy + Math.sin(ang) * 26;
+        glyphs.push({ x: x0, y: y0, px: x0, py: y0, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, tx: p[0] + (Math.random() - .5) * step * .4, ty: p[1] + (Math.random() - .5) * step * .4, hold: 150 + Math.random() * 40, age: 0, phase: 0, life: 1, r: rBase * (.75 + Math.random() * .55), color: Math.random() < .78 ? spcols[0] : spcols[1], ph: Math.random() * 6.283 });
+      });
+      Fx.themeSound("spell", 0);
+    };
+    if (document.fonts && document.fonts.load){
+      let done = false;
+      const go = () => { if (done) return; done = true; paint(); };
+      document.fonts.load(`900 ${fs}px "Noto Serif SC"`, text).then(go, go);
+      setTimeout(go, 900);
+    } else paint();
+  }
+  function releaseWish(text){
+    if (!sc) return;
+    const x0 = W * (.5 + (Math.random() < .5 ? -1 : 1) * (.18 + Math.random() * .12));
+    wishes.push({ x: x0, y: H + 40, vy: -(0.9 + Math.random() * .25), ph: Math.random() * 6.283, text: (text || "").slice(0, 16), size: Math.max(16, Math.min(26, W * .03)), color: sc.wishColor || "#ffcf7a", life: 1 });
+    for (let i = 0; i < 5; i++) wishes.push({ x: W * (.12 + Math.random() * .76), y: H + 30 + i * 50, vy: -(0.7 + Math.random() * .3), ph: Math.random() * 6.283, text: "", size: 8 + Math.random() * 8, color: sc.wishColor || "#ffcf7a", life: 1 });
+    Fx.paper(); haptic(18);
+  }
+
+  function updateAmbient(dt){
+    for (const p of ambient){
+      p.ph += dt * .03;
+      const sway = Math.sin(time * p.sway + p.ph) * (p.kind === "heart" || p.kind === "skylantern" ? .35 : p.kind === "bat" ? .12 : .45);
+      p.x += (p.vx + sway) * dt; p.y += p.vy * dt; p.rot += p.vr * dt * .02;
+      if (p.kind === "bat"){
+        if (p.vx >= 0 && p.x > W + 30) p.x = -30;
+        if (p.vx < 0 && p.x < -30) p.x = W + 30;
+        if (p.y < H * .03) p.vy = Math.abs(p.vy);
+        if (p.y > H * .42) p.vy = -Math.abs(p.vy);
+      } else {
+        const up = p.vy < 0;
+        if (p.x < -40) p.x = W + 30; else if (p.x > W + 40) p.x = -30;
+        if (up && p.y < -40){ p.y = H + 30; p.x = Math.random() * W; }
+        if (!up && p.y > H + 40){ p.y = -30; p.x = Math.random() * W; }
+      }
+    }
+  }
+  function drawAmbient(){
+    for (const p of ambient){
+      const tw = .65 + .35 * Math.sin(time * 2 + p.ph);
+      ctx.save();
+      switch (p.kind){
+        case "petal":
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot + Math.sin(time + p.ph) * .6);
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(time * 1.5 + p.ph));
+          ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * .42, 0, 0, 6.283); ctx.fill(); break;
+        case "leaf":
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a;
+          ART.leaf(ctx, p.x, p.y, p.size * 1.7, p.rot + Math.sin(time * 1.3 + p.ph) * .5); break;
+        case "maple":
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a;
+          ART.maple(ctx, p.x, p.y, p.size * 1.25, p.rot + Math.sin(time * 1.1 + p.ph) * .5); break;
+        case "snow":
+          ctx.fillStyle = p.color; ctx.strokeStyle = p.color; ctx.globalAlpha = p.a * (.55 + .35 * tw);
+          if (p.size > 2.8){ ART.snow(ctx, p.x, p.y, p.size, p.rot); }
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * .6, 0, 6.283); ctx.fill(); }
+          break;
+        case "heart":
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a * (.55 + .45 * tw);
+          ART.heart(ctx, p.x, p.y, p.size * 1.35, Math.sin(time + p.ph) * .25); break;
+        case "skylantern":
+          ctx.globalAlpha = p.a; ART.skyL(ctx, p.x, p.y, p.size, p.color, time); break;
+        case "bat":
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a;
+          ART.bat(ctx, p.x, p.y, p.size, Math.sin(time * 7 + p.ph)); break;
+        case "bokeh": {
+          const gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+          gg.addColorStop(0, ART.rgba(p.color, p.a * (.55 + .3 * tw))); gg.addColorStop(1, ART.rgba(p.color, 0));
+          ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill(); break;
+        }
+        case "spark": case "ember": {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.a * .3 * tw; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 2.6, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = p.a * tw; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill(); break;
+        }
+        case "star":
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a * tw;
+          ART.star4(ctx, p.x, p.y, p.size * 1.8, p.rot); break;
+        default:
+          ctx.fillStyle = p.color; ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+  function updateBursts(dt){
+    for (let i = rings.length - 1; i >= 0; i--){
+      const r = rings[i]; r.r += (4.6 + r.life * 2.4) * dt; r.life -= .05 * dt; if (r.life <= 0) rings.splice(i, 1);
+    }
+    for (let i = bursts.length - 1; i >= 0; i--){
+      const p = bursts[i];
+      const d = Math.pow(p.drag, dt);
+      p.vx *= d; p.vy = p.vy * d + p.g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.life -= p.decay * dt;
+      if (p.life <= 0 || p.x < -60 || p.x > W + 60 || p.y > H + 60 || p.y < -120) bursts.splice(i, 1);
+    }
+  }
+  function drawBursts(){
+    for (const r of rings){
+      ctx.save(); ctx.globalAlpha = Math.max(0, r.life) * .5; ctx.strokeStyle = r.color; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
+    for (const p of bursts){
+      const a = Math.max(0, Math.min(1, p.life));
+      const twk = p.tw ? (.65 + .35 * Math.sin(time * 12 + p.ph)) : 1;
+      ctx.save(); ctx.globalAlpha = a * twk; ctx.fillStyle = p.color; ctx.strokeStyle = p.color;
+      switch (p.shape){
+        case "heart": ART.heart(ctx, p.x, p.y, p.size * 1.05 * (0.6 + 0.4 * p.life), p.rot); break;
+        case "star": ART.star4(ctx, p.x, p.y, p.size * (0.6 + 0.4 * p.life), p.rot + time * 2); break;
+        case "petal":
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, p.size * 1.1, p.size * .46, 0, 0, 6.283); ctx.fill(); break;
+        case "leaf": ART.leaf(ctx, p.x, p.y, p.size * 1.5, p.rot); break;
+        case "maple": ART.maple(ctx, p.x, p.y, p.size * 1.2, p.rot); break;
+        case "snow": ART.snow(ctx, p.x, p.y, p.size, p.rot + time * 1.5); break;
+        case "bat": ART.bat(ctx, p.x, p.y, p.size * (0.6 + 0.4 * p.life), Math.sin(time * 9 + p.ph)); break;
+        case "glow":
+          ctx.globalAlpha = a * .25 * twk; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 2.6, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = a * twk; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill(); break;
+        default: {
+          ctx.globalAlpha = a * .22 * twk; ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 2.3, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = a * twk; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+  }
+  function drawGlyphs(dt){
+    if (!glyphs.length) return;
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    for (let i = glyphs.length - 1; i >= 0; i--){
+      const p = glyphs[i];
+      if (p.phase === 0){
+        p.x += (p.tx - p.x) * .2 * dt; p.y += (p.ty - p.y) * .2 * dt;
+        p.vx *= Math.pow(.76, dt); p.vy *= Math.pow(.76, dt);
+        p.age += dt;
+        const d = Math.hypot(p.tx - p.x, p.ty - p.y);
+        if (p.age > 70 && d < 6){ p.phase = 1; p.hold = (p.hold == null ? 140 : p.hold); }
+        if (p.age > 170){ p.phase = 1; }
+        const tw = .75 + .25 * Math.sin(time * 5 + p.ph);
+        ctx.globalAlpha = .95 * tw;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = .16 * tw;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.4, 0, 6.283); ctx.fill();
+      } else {
+        if (p.hold > 0){ p.hold -= dt; }
+        else {
+          p.life -= .022 * dt;
+          p.x += p.vx * dt + (Math.random() - .5) * 1.2; p.y += p.vy * dt + .1 * dt;
+          p.vx *= Math.pow(.98, dt); p.vy *= Math.pow(.98, dt);
+        }
+        if (p.life <= 0){ glyphs.splice(i, 1); continue; }
+        const tw = .8 + .2 * Math.sin(time * 6 + p.ph);
+        ctx.globalAlpha = Math.max(0, p.life) * tw;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function drawWishes(dt){
+    if (!wishes.length) return;
+    for (let i = wishes.length - 1; i >= 0; i--){
+      const w = wishes[i];
+      w.y += w.vy * dt; w.ph += dt * .02;
+      w.x += Math.sin(time * 1.1 + w.ph) * .3 * dt;
+      if (w.y < -w.size * 9 - 80){ wishes.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, Math.max(0, (w.y < 160 ? (w.y + 80) / 240 : 1)));
+      ART.skyL(ctx, w.x, w.y, w.size, w.color, time);
+      if (w.text){
+        ctx.font = `600 ${Math.max(12, w.size * .62)}px "Noto Serif SC","Songti SC","STSong",serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.shadowColor = "rgba(255,180,90,.7)"; ctx.shadowBlur = 12;
+        ctx.fillStyle = "rgba(255,246,228,.95)";
+        ctx.fillText(w.text, w.x, w.y + w.size * 1.15);
+      }
+      ctx.restore();
+    }
+  }
+  function drawDeco(name){
+    switch (name){
+      case "lanternRow": ART.lanternRow(ctx, W, H, time); break;
+      case "waves": ART.waves(ctx, W, H, time); break;
+      case "boat": ART.boat(ctx, W, H, time); break;
+      case "bridge": ART.bridge(ctx, W, H, time); break;
+      case "heartNebula": ART.heartNebula(ctx, W, H, time); break;
+      case "geese": ART.geese(ctx, W, H, time); break;
+      case "chrys": ART.chrys(ctx, W, H, time); break;
+      case "pumpkinsCarved": ART.pumpkins(ctx, W, H, true, time); break;
+      case "pumpkinsPlain": ART.pumpkins(ctx, W, H, false, time); break;
+      case "tree": ART.tree(ctx, W, H, time); break;
+      case "wheat": ART.wheat(ctx, W, H, time); break;
+    }
+  }
+  function draw(dt){
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+    const sky = sc.sky || ["#03050f", "#0a1125", "#111a31"];
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, sky[0]); bg.addColorStop(.52, sky[1]); bg.addColorStop(1, sky[2]);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    (sc.glow || []).forEach(g0 => {
+      const gx = W * g0.x, gy = H * g0.y, gr = Math.min(W, H) * g0.r;
+      const rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, gr);
+      rg.addColorStop(0, ART.rgba(g0.c, g0.a)); rg.addColorStop(1, ART.rgba(g0.c, 0));
+      ctx.fillStyle = rg; ctx.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+    });
+    if (sc.milky) ART.milky(ctx, W, H, sc.milky, time);
+    for (const s of stars){
+      const tw = .55 + .45 * Math.sin(time * s.sp + s.ph);
+      ctx.fillStyle = `rgba(232,238,255,${(s.a * tw).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    if (sc.clouds) ART.clouds(ctx, W, H, sc.clouds, time);
+    if (sc.celestial) ART.celestial(ctx, W, H, sc.celestial, time);
+    if (sc.ground) ART.hills(ctx, W, H, sc.ground, time);
+    (sc.deco || []).forEach(drawDeco);
+    updateAmbient(dt); drawAmbient();
+    updateBursts(dt); drawBursts();
+    drawGlyphs(dt);
+    drawWishes(dt);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  }
+  function loop(now){
+    if (!running) return;
+    const dt = Math.min(2.4, Math.max(.2, (now - last) / 16.666)); last = now;
+    time += dt / 60;
+    if (ctx && sc) draw(dt);
+    requestAnimationFrame(loop);
+  }
+  return {
+    init: init,
+    burst: burst,
+    salvo: salvo,
+    spell: spell,
+    releaseWish: releaseWish,
+    get W(){ return W; },
+    get H(){ return H; }
+  };
 })();
 
 /* =========================================================
@@ -1663,11 +3073,18 @@ const letter = $("#letter");
 const toolbar = $("#toolbar");
 let opened = false;
 
+function spellTextForLetter(){
+  if (THEME.id === "newyear"){
+    return CFG.to && CFG.to !== DEFAULTS.to ? [...CFG.to].slice(0, 3).join("") : "新年快乐";
+  }
+  return [...(THEME.title || "节日快乐")].slice(0, 4).join("");
+}
 function openLetter(){
   if (opened) return;
   opened = true;
   intro.classList.add("open");
   Fx.paper();
+  const themed = THEME.scene && THEME.scene.type === "themed";
   setTimeout(() => intro.classList.add("gone"), 620);
   setTimeout(() => {
     letter.classList.add("show");
@@ -1675,14 +3092,27 @@ function openLetter(){
     haptic(20);
   }, 2560);
 
-  const name = CFG.to && CFG.to !== DEFAULTS.to ? [...CFG.to].slice(0, 3).join("") : "新年快乐";
+  const name = spellTextForLetter();
   setTimeout(() => {
-    const { W, H } = FW.size;
-    const fs = Math.min(W * 0.155, 150, (W * 0.8) / Math.max(2, name.length));
-    FW.spell(name, W / 2, H * 0.30, fs);
+    if (themed){
+      const W0 = TS.W || window.innerWidth, H0 = TS.H || window.innerHeight;
+      const txt = THEME.title || name;
+      const fs = Math.min(W0 * 0.155, 150, (W0 * 0.8) / Math.max(2, txt.length));
+      TS.spell(txt, W0 / 2, H0 * 0.30, fs);
+      TS.burst(W0 * 0.5, H0 * 0.16, 0.8, true);
+    } else {
+      const { W, H } = FW.size;
+      const fs = Math.min(W * 0.155, 150, (W * 0.8) / Math.max(2, name.length));
+      FW.spell(name, W / 2, H * 0.30, fs);
+    }
   }, 620);
-  setTimeout(() => FW.salvo(), 2300);
-  setTimeout(() => FW.salvo(), 4200);
+  if (themed){
+    setTimeout(() => TS.salvo(), 2300);
+    setTimeout(() => TS.salvo(), 4200);
+  } else {
+    setTimeout(() => FW.salvo(), 2300);
+    setTimeout(() => FW.salvo(), 4200);
+  }
 }
 
 intro.addEventListener("click", openLetter);
@@ -1701,11 +3131,19 @@ function belowSign(y){
 
 document.addEventListener("pointerdown", e => {
   Fx.unlock();
+  if (APP_MODE !== "theme") return;
   const t = e.target;
   if (t && t.closest && t.closest(UI_SELECTOR)) return;
 
   // 中间贺笺区域：不触发音效和烟花
   if (inLetter(e.clientX, e.clientY)) return;
+
+  // 节日主题场景：任意夜空点击都按主题图形绽放
+  if (THEME.scene && THEME.scene.type === "themed"){
+    ripple(e.clientX, e.clientY);
+    TS.burst(e.clientX, e.clientY, 1);
+    return;
+  }
 
   // 敬贺落款以下的区域：手持仙女棒（点一下或长按均可）
   if (belowSign(e.clientY)){
@@ -1777,7 +3215,8 @@ $("#btnApply").addEventListener("click", async () => {
   renderConfig(cfg, { kind: matchTemplate(msg) >= 0 ? "template" : "local" });
   try{ localStorage.setItem("nyf-cfg", JSON.stringify(cfg)); }catch(e){}
   haptic(24);
-  FW.pop(window.innerWidth * 0.5, window.innerHeight * 0.28, 0.75);
+  if (THEME.scene && THEME.scene.type === "themed") TS.burst(window.innerWidth * 0.5, window.innerHeight * 0.24, 1);
+  else FW.pop(window.innerWidth * 0.5, window.innerHeight * 0.28, 0.75);
   applying = true;
   toast("正在生成新链接…");
   const r = await buildShareLink(cfg);
@@ -1806,7 +3245,7 @@ $("#btnSave").addEventListener("click", async e => {
     const url = await buildPoster();
     const a = document.createElement("a");
     a.href = url;
-    a.download = `新年祝福-${CFG.from || "贺卡"}.png`;
+    a.download = `${(THEME && THEME.fileWord) || "新年祝福"}-${CFG.from || "贺卡"}.png`;
     document.body.appendChild(a); a.click(); a.remove();
     toast("贺卡图已生成");
   }catch(err){ toast("生成失败，稍后再试"); }
@@ -1842,9 +3281,9 @@ $("#wishGo").addEventListener("click", () => {
   const text = $("#wishText").value.trim() || "愿来年万事顺遂";
   try{ localStorage.setItem("nyf-wish", text); }catch(err){}
   closeAll();
-  FW.releaseLantern(text);
+  if (THEME.scene && THEME.scene.type === "themed") TS.releaseWish(text);
+  else { FW.releaseLantern(text); haptic(26); }
   toast("灯已放飞，心愿会到的");
-  haptic(26);
 });
 
 let toastTimer = null;
@@ -1882,6 +3321,7 @@ function roundRect(g, x, y, w, h, r){
 }
 
 async function buildPoster(){
+  if (THEME && THEME.id !== "newyear") return buildFestivalPoster(THEME);
   const PW = 1080, PH = 1440;
   const c = document.createElement("canvas");
   c.width = PW; c.height = PH;
@@ -2158,21 +3598,318 @@ async function buildPoster(){
 }
 
 /* =========================================================
+   5.5 节日主题：海报、外观、顶部状态条与年度节日列表
+   ========================================================= */
+function pShape(g, shape, s){
+  switch (shape){
+    case "heart": ART.heart(g, 0, 0, s, 0); break;
+    case "star": ART.star4(g, 0, 0, s, 0); break;
+    case "petal":
+      g.beginPath(); g.ellipse(0, 0, s, s * .42, 0, 0, 6.283); g.fill(); break;
+    case "leaf": ART.leaf(g, 0, 0, s * 1.2, 0); break;
+    case "maple": ART.maple(g, 0, 0, s * 1.1, 0); break;
+    case "snow": g.strokeStyle = g.fillStyle; ART.snow(g, 0, 0, s, 0); break;
+    case "bat": ART.bat(g, 0, 0, s, 0); break;
+    default: g.beginPath(); g.arc(0, 0, s, 0, 6.283); g.fill();
+  }
+}
+function pSpark(g, cx, cy, R, pal){
+  const rgba = ART.rgba;
+  g.globalCompositeOperation = "lighter";
+  const glow = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
+  glow.addColorStop(0, rgba(pal[2], .42)); glow.addColorStop(.28, rgba(pal[1], .18)); glow.addColorStop(.62, rgba(pal[0], .06)); glow.addColorStop(1, rgba(pal[0], 0));
+  g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, R * 1.5, 0, 6.283); g.fill();
+  const rays = Math.round(R * 1.5);
+  for (let i = 0; i < rays; i++){
+    const a = i / rays * 6.283 + (Math.random() - .5) * .03;
+    const d = R * (.62 + Math.random() * .4);
+    const x1 = cx + Math.cos(a) * R * .1, y1 = cy + Math.sin(a) * R * .1;
+    const x2 = cx + Math.cos(a) * d, y2 = cy + Math.sin(a) * d;
+    const lg = g.createLinearGradient(x1, y1, x2, y2);
+    lg.addColorStop(0, rgba(pal[0], 0)); lg.addColorStop(.5, rgba(pal[1], .55)); lg.addColorStop(1, rgba(pal[2], .95));
+    g.strokeStyle = lg; g.lineWidth = 1.6 * (.7 + Math.random() * .6); g.lineCap = "round";
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.fillStyle = rgba(pal[2], .95); g.beginPath(); g.arc(x2, y2, 1.4 + Math.random() * 1.6, 0, 6.283); g.fill();
+  }
+  const core = g.createRadialGradient(cx, cy, 0, cx, cy, R * .26);
+  core.addColorStop(0, "rgba(255,255,252,.95)"); core.addColorStop(.4, rgba(pal[1], .6)); core.addColorStop(1, rgba(pal[1], 0));
+  g.fillStyle = core; g.beginPath(); g.arc(cx, cy, R * .26, 0, 6.283); g.fill();
+  g.globalCompositeOperation = "source-over";
+}
+function buildFestivalPoster(theme){
+  const PW = 1080, PH = 1440, SKY = 560;
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH;
+  const g = c.getContext("2d");
+  const sc = theme.scene || {};
+  const sky = sc.sky || ["#03050f", "#0a1125", "#111a31"];
+  const bg = g.createLinearGradient(0, 0, 0, PH);
+  bg.addColorStop(0, sky[0]); bg.addColorStop(.34, sky[1]); bg.addColorStop(.5, sky[2]); bg.addColorStop(1, sky[0]);
+  g.fillStyle = bg; g.fillRect(0, 0, PW, PH);
+  (sc.glow || []).forEach(g0 => {
+    const gx = PW * g0.x, gy = SKY * g0.y, gr = SKY * g0.r * 1.25;
+    const rg = g.createRadialGradient(gx, gy, 0, gx, gy, gr);
+    rg.addColorStop(0, ART.rgba(g0.c, g0.a)); rg.addColorStop(1, ART.rgba(g0.c, 0));
+    g.fillStyle = rg; g.fillRect(0, 0, PW, PH);
+  });
+  for (let i = 0; i < 260; i++){
+    const sx = Math.random() * PW, sy = Math.random() * SKY;
+    const a = .1 + Math.random() * .6;
+    g.fillStyle = `rgba(232,238,255,${a.toFixed(2)})`;
+    g.beginPath(); g.arc(sx, sy, Math.random() * 1.5 + .3, 0, 6.283); g.fill();
+  }
+  if (sc.milky) ART.milky(g, PW, SKY, { y: .3, angle: sc.milky.angle || -.35, width: sc.milky.width || .2 }, 0.8);
+  if (sc.clouds) ART.clouds(g, PW, SKY, { n: 4, color: sc.clouds.color || "#ffffff", a: (sc.clouds.a || .1) * 1.6, y: .34 }, 1.2);
+  if (sc.celestial) ART.celestial(g, PW, SKY, sc.celestial, 0.4);
+  if (sc.ground) ART.hills(g, PW, SKY + 40, sc.ground, 0);
+  const deco = sc.deco || [];
+  if (deco.includes("lanternRow")) ART.lanternRow(g, PW, SKY, 0.6);
+  if (deco.includes("waves")) ART.waves(g, PW, SKY, 0.6);
+  if (deco.includes("boat")) ART.boat(g, PW, SKY, 0.6);
+  if (deco.includes("bridge")) ART.bridge(g, PW, SKY, 0.6);
+  if (deco.includes("heartNebula")) ART.heartNebula(g, PW, SKY, 0.6);
+  if (deco.includes("geese")) ART.geese(g, PW, SKY, 0.6);
+  if (deco.includes("chrys")) ART.chrys(g, PW, SKY, 0.6);
+  if (deco.includes("pumpkinsCarved")) ART.pumpkins(g, PW, SKY, true, 0.6);
+  if (deco.includes("pumpkinsPlain")) ART.pumpkins(g, PW, SKY, false, 0.6);
+  if (deco.includes("tree")) ART.tree(g, PW, SKY, 0.6);
+  if (deco.includes("wheat")) ART.wheat(g, PW, SKY, 0.6);
+
+  const b = sc.burst || {};
+  const cols = b.colors || ["#ffd27a", "#fff4e2"];
+  if (sc.type === "fireworks"){
+    const ws = [[250, 200, 148, 0], [560, 120, 104, 1], [820, 290, 116, 2], [470, 380, 68, 3], [960, 430, 58, 4], [100, 410, 62, 1]];
+    ws.forEach(([cx, cy, R, ai]) => {
+      const pal = (sc.palette && sc.palette[ai]) || [cols[0], cols[1], "#ffffff"];
+      pSpark(g, cx, cy, R, pal);
+    });
+  } else {
+    const shape = b.shape || "orb";
+    const cx = PW * .5, cy = 205;
+    const gl = g.createRadialGradient(cx, cy, 0, cx, cy, 340);
+    gl.addColorStop(0, ART.rgba(b.glow || cols[0], .34)); gl.addColorStop(.5, ART.rgba(b.glow || cols[0], .10)); gl.addColorStop(1, ART.rgba(b.glow || cols[0], 0));
+    g.fillStyle = gl; g.beginPath(); g.arc(cx, cy, 340, 0, 6.283); g.fill();
+    g.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 84; i++){
+      const a = Math.random() * 6.283, d = 70 + Math.pow(Math.random(), .8) * 250;
+      const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d * .6;
+      const s = 4 + Math.random() * 9;
+      g.fillStyle = cols[(Math.random() * cols.length) | 0]; g.globalAlpha = .5 + Math.random() * .4;
+      g.save(); g.translate(x, y); g.rotate(Math.random() * 6.283);
+      pShape(g, shape, s);
+      g.restore();
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
+    g.fillStyle = ART.rgba(cols[0], .9);
+    g.save(); g.translate(cx, cy); pShape(g, shape, 44); g.restore();
+    g.fillStyle = "rgba(255,255,255,.75)";
+    g.save(); g.translate(cx, cy); pShape(g, shape, 24); g.restore();
+  }
+
+  /* 宣纸贺笺（主题纸色） */
+  const px = 92, py = 540, pw = PW - px * 2, ph = 792;
+  g.save();
+  g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 46; g.shadowOffsetY = 20;
+  g.fillStyle = theme.paper[0];
+  roundRect(g, px, py, pw, ph, 6); g.fill();
+  g.restore();
+  const paper = g.createLinearGradient(px, py, px + pw, py + ph);
+  paper.addColorStop(0, "rgba(255,255,255,.5)"); paper.addColorStop(.5, "rgba(255,255,255,.05)"); paper.addColorStop(1, ART.rgba(theme.paper[2], .55));
+  g.fillStyle = paper; roundRect(g, px, py, pw, ph, 6); g.fill();
+  g.strokeStyle = ART.rgba(theme.titleColor, .35); g.lineWidth = 2;
+  roundRect(g, px + 20, py + 20, pw - 40, ph - 40, 2); g.stroke();
+  g.strokeStyle = ART.rgba(theme.titleColor, .16); g.lineWidth = 1;
+  roundRect(g, px + 30, py + 30, pw - 60, ph - 60, 2); g.stroke();
+
+  const cx = px + pw / 2;
+  g.textAlign = "center";
+  g.fillStyle = ART.rgba(theme.titleColor, .82);
+  g.font = '500 23px "Noto Serif SC", serif';
+  const eyebrow = theme.id === "newyear" ? "" : (theme.eyebrowTxt || `${theme.name} · ${theme.tagline}`);
+  if (eyebrow) g.fillText(eyebrow, cx, py + 96);
+
+  g.fillStyle = theme.titleColor;
+  const tl = [...theme.title];
+  const tfs = tl.length >= 6 ? 78 : tl.length === 5 ? 88 : 104;
+  g.font = `900 ${tfs}px "Noto Serif SC", serif`;
+  g.fillText(theme.title, cx, eyebrow ? py + 208 : py + 190);
+
+  const dy = eyebrow ? py + 250 : py + 232;
+  g.strokeStyle = ART.rgba(theme.titleColor, .38); g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(cx - 130, dy); g.lineTo(cx - 26, dy); g.stroke();
+  g.beginPath(); g.moveTo(cx + 26, dy); g.lineTo(cx + 130, dy); g.stroke();
+  g.fillStyle = ART.rgba(theme.titleColor, .9); g.font = '500 20px "Noto Serif SC", serif';
+  g.fillText(theme.mark, cx, dy + 8);
+
+  const left = px + 76;
+  g.textAlign = "left";
+  g.fillStyle = "#3a2a1c";
+  g.font = '500 31px "Noto Serif SC", serif';
+  g.fillText(`致　${CFG.to}：`, left, py + 330);
+
+  g.font = '400 36px "Noto Serif SC", serif';
+  const lines = wrapText(g, CFG.msg, pw - 152);
+  let ly = py + 396;
+  for (const ln of lines.slice(0, 6)){ g.fillText(ln, left, ly); ly += 68; }
+
+  /* 落款：只留一枚楷体名字的朱红印章 */
+  const sealChars = [...CFG.from].slice(0, 3);
+  const sealSize = 100;
+  const sealX = px + pw - 140;
+  const sealY = py + ph - 150;
+  g.save();
+  g.translate(sealX, sealY);
+  g.rotate(-5 * Math.PI / 180);
+  g.globalAlpha = 0.93;
+  g.fillStyle = "#a8231a";
+  roundRect(g, -sealSize / 2, -sealSize / 2, sealSize, sealSize, 9); g.fill();
+  g.strokeStyle = "rgba(255,235,220,.62)"; g.lineWidth = 2.4;
+  roundRect(g, -sealSize / 2 + 9, -sealSize / 2 + 9, sealSize - 18, sealSize - 18, 5); g.stroke();
+  const sealFont = sealChars.length >= 3 ? 27 : 32;
+  const sealStep = sealChars.length >= 3 ? 26 : 34;
+  g.font = `600 ${sealFont}px "Kaiti SC","STKaiti","KaiTi","BiauKai","Noto Serif SC",serif`;
+  g.fillStyle = "#ffe9dd"; g.textAlign = "center"; g.textBaseline = "middle";
+  sealChars.forEach((ch, i) => g.fillText(ch, 0, (i - (sealChars.length - 1) / 2) * sealStep));
+  g.restore();
+  g.textBaseline = "alphabetic";
+
+  g.textAlign = "center";
+  g.fillStyle = "rgba(226,220,200,.42)";
+  g.font = '400 22px "Noto Sans SC", sans-serif';
+  g.fillText(`长按保存 · 把${theme.name}的祝福送给 TA`, PW / 2, PH - 50);
+  return c.toDataURL("image/png");
+}
+
+const THEME_VARS = ["--red","--p1","--p2","--p3","--eyebrow-c","--msg-c","--line-c","--line-c2","--mark-c","--bar-bg","--bar-line","--bar-fg","--bar-hi","--bar-primary","--bar-primary-fg","--bar-on","--bar-on-glow","--rip-c","--rip-glow","--gold"];
+function applyThemeUI(theme){
+  const rs = document.documentElement.style;
+  THEME_VARS.forEach(k => rs.removeProperty(k));
+  if (theme && theme.ui) Object.keys(theme.ui).forEach(k => rs.setProperty(k, theme.ui[k]));
+  document.body.dataset.theme = theme ? theme.id : "newyear";
+  document.body.dataset.scene = theme && theme.scene && theme.scene.type === "themed" ? "themed" : "fireworks";
+  const st = $("#sheetTitle"); if (st) st.textContent = `修改${theme.sheetWord}祝福`;
+  const im = $("#inMsg"); if (im) im.placeholder = theme.msg;
+  const wg = $("#wishGo"); if (wg) wg.textContent = theme.id === "newyear" ? "放飞孔明灯" : "放飞心愿灯";
+  const wt = $("#wishText"); if (wt) wt.placeholder = theme.msg.replace(/[！!。，,]/g, " ").trim().slice(0, 16);
+  const ip = $("#intro"); if (ip) ip.setAttribute("aria-label", `拆开${theme.sheetWord}贺笺`);
+}
+function showFestBar(){
+  const bar = $("#festBar"); if (!bar) return;
+  bar.classList.add("on");
+  const label = $("#fbLabel");
+  if (label){
+    const d = ACTIVE_FEST ? ACTIVE_FEST.diff : 0;
+    label.textContent = PREVIEW
+      ? `预览 · ${THEME.name}主题`
+      : (ACTIVE_FEST
+        ? `${ACTIVE_FEST.theme.name} · ${d === 0 ? "今日" : d < 0 ? `还有 ${-d} 天` : `已过 ${d} 天`}`
+        : `${THEME.name}主题`);
+  }
+  const hub = $("#fbHub"); if (hub) hub.textContent = APP_MODE === "hub" ? "回到今日" : "全年节日";
+}
+function renderHub(){
+  document.body.classList.add("hub-mode");
+  const now = new Date(), year = now.getFullYear(), list = festListOfYear(year);
+  const today = startOfDay(now);
+  const kicker = $("#hubKicker"); if (kicker) kicker.textContent = `${YEAR_CN(year)} · 岁时节令`;
+  const sub = $("#hubSub");
+  if (sub) sub.textContent = "节日期间自动换上对应主题；节前 2 天到节后 2 天为节日窗口，窗口重叠时新节日接替。非节日时段，这里展示全年节日。";
+  const actions = $("#hubActions");
+  if (actions){
+    actions.innerHTML = "";
+    if (ACTIVE_FEST){
+      const b1 = document.createElement("button");
+      b1.type = "button"; b1.className = "btn gold";
+      b1.textContent = `进入今日 · ${ACTIVE_FEST.theme.name}`;
+      b1.addEventListener("click", () => { location.href = location.origin + location.pathname + "?f=" + ACTIVE_FEST.theme.id; });
+      actions.appendChild(b1);
+    }
+    const b2 = document.createElement("button");
+    b2.type = "button"; b2.className = "btn ghost";
+    b2.textContent = "写一张烟花贺卡";
+    b2.addEventListener("click", () => { location.href = location.origin + location.pathname + "?f=newyear"; });
+    actions.appendChild(b2);
+  }
+  const grid = $("#hubGrid");
+  if (grid){
+    grid.innerHTML = "";
+    list.forEach(item => {
+      const th = item.theme;
+      const isActive = ACTIVE_FEST && ACTIVE_FEST.theme.id === th.id;
+      const card = document.createElement("a");
+      card.className = "fcard" + (isActive ? " today" : "");
+      card.href = location.origin + location.pathname + "?f=" + th.id;
+      card.style.setProperty("--c1", th.hub.c1); card.style.setProperty("--c2", th.hub.c2); card.style.setProperty("--c3", th.hub.c3); card.style.setProperty("--c-accent", th.hub.accent);
+      let badge;
+      if (isActive) badge = `<span class="fcard-badge">今日生效</span>`;
+      else if (item.date >= today) badge = `<span class="fcard-badge ghost">${item.diff === 0 ? "就是今天" : (item.diff === 1 ? "明天" : "下站 · " + item.diff + "天后")}</span>`;
+      else badge = `<span class="fcard-badge ghost">可预览</span>`;
+      const wd = "日一二三四五六"[item.date.getDay()];
+      card.innerHTML = `
+        <div class="fcard-art">${th.emblem}</div>
+        <div class="fcard-body">
+          <div class="fcard-meta"><span class="fcard-date">${item.date.getMonth() + 1}月${item.date.getDate()}日 · 周${wd}</span>${badge}</div>
+          <span class="fcard-lunar">${th.lunarLabel}</span>
+          <h3>${th.name}</h3>
+          <p>${th.tagline}</p>
+          <span class="fcard-go">预览主题</span>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  const foot = $("#hubFoot");
+  if (foot) foot.textContent = `共 ${list.length} 个节日 · 农历日期按 2024–2045 年表计算 · 每个节日覆盖节前 2 天至节后 2 天`;
+  showFestBar();
+}
+const fbHubBtn = $("#fbHub");
+if (fbHubBtn) fbHubBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  if (APP_MODE === "hub"){
+    const id = ACTIVE_FEST ? ACTIVE_FEST.theme.id : "newyear";
+    location.href = location.origin + location.pathname + "?f=" + id;
+  } else {
+    location.href = location.origin + location.pathname + "?f=hub";
+  }
+});
+
+/* =========================================================
    6. 启动
    ========================================================= */
-/* 短链 ?k=xxxx：先保留地址栏不动，取回内容后静默替换文案 */
 const initialK = (() => { try{ return new URLSearchParams(location.search).get("k"); }catch(e){ return null; } })();
-if (initialK){
-  renderConfig(CFG, { keepUrl: true, kind: "short" });
-  resolveShortId(initialK).then(cfg => {
-    if (cfg) renderConfig(cfg, { keepUrl: true, kind: "short" });
-  });
-} else {
-  renderConfig(CFG);
-}
-FW.boot();
-FW.bind();
 window.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+async function bootThemeMode(){
+  applyThemeUI(THEME);
+  showFestBar();
+  if (initialK){
+    renderConfig(CFG, { keepUrl: true, kind: "short" });
+    resolveShortId(initialK).then(cfg => {
+      if (!cfg) return;
+      if (cfg.fest && FEST_BY_ID[cfg.fest]){
+        let hasFest = false;
+        try{ hasFest = new URLSearchParams(location.search).has("f"); }catch(e){}
+        if (!hasFest && THEME.id !== cfg.fest){
+          location.replace(location.origin + location.pathname + "?k=" + encodeURIComponent(initialK) + "&f=" + cfg.fest);
+          return;
+        }
+      }
+      renderConfig(cfg, { keepUrl: true, kind: "short" });
+    });
+  } else {
+    renderConfig(CFG);
+  }
+  if (THEME.scene && THEME.scene.type === "themed"){
+    TS.init(THEME);
+  } else {
+    if (THEME.scene && THEME.scene.palette) FW.setPalette(THEME.scene.palette);
+    FW.boot();
+    FW.bind();
+  }
+}
+if (APP_MODE === "hub"){
+  renderHub();
+} else {
+  bootThemeMode();
+}
 </script>
 </body>
 </html>
