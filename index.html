@@ -27,6 +27,33 @@
 <meta itemprop="name" content="致 亲朋好友 · 新年快乐" />
 <meta itemprop="description" content="新的一年，天天开心，平安顺遂！—— 马鑫鑫 写给 亲朋好友 的一封会放烟花的贺笺" />
 <meta itemprop="image" content="https://markwmy.github.io/new-year-fireworks/og-friends.png" />
+<script>
+(function(){
+  try{
+    var PAGE_DEFAULT_TO = "亲朋好友";
+    var q = new URLSearchParams(location.search);
+    var id = q.get("f") || "";
+    var titles = {
+      newyear: "新年快乐", springfest: "新春快乐", valentine: "情人节快乐",
+      lantern: "元宵快乐", dragonboat: "端午安康", qixi: "七夕快乐",
+      midautumn: "中秋快乐", nationalday: "国庆快乐", double9: "重阳安康",
+      halloween: "万圣节快乐", thanksgiving: "感恩节快乐", christmas: "圣诞快乐"
+    };
+    var title = "";
+    if (id === "hub") title = "新年烟花贺笺 · 全年节日";
+    else if (id && titles[id]){
+      var to = (q.get("to") || "").trim() || PAGE_DEFAULT_TO;
+      title = "致 " + to + " · " + titles[id];
+    }
+    if (!title) return;
+    document.title = title;
+    var meta = function(sel, val){ var el = document.querySelector(sel); if (el) el.setAttribute("content", val); };
+    meta('meta[property="og:title"]', title);
+    meta('meta[name="twitter:title"]', title);
+    meta('meta[itemprop="name"]', title);
+  }catch(e){}
+})();
+</script>
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin />
 <link rel="dns-prefetch" href="https://miaoda.feishu.cn" />
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
@@ -637,12 +664,13 @@ function readConfig(q){
       cfg.from = clean(q.get("from")) || DEFAULTS.from;
     }
   }catch(e){}
-  return cfg;
+  return sanitizeCfg(cfg);
 }
-/* 短链服务（挂在 Cloudflare Pages Functions 上，见 /api/short）：静态托管打不开时会自动退回本地链接 */
+/* 短链服务（挂在 Cloudflare Pages Functions 上，见 /api/short）：优先生成短链，静态托管打不开时退回本地链接 */
 async function buildShareLink(cfg){
+  const badField = bannedCfgField(cfg);
+  if (badField) return { url: "", kind: "banned", field: badField };
   const local = buildLocalLink(cfg);
-  if (matchTemplate(cfg.msg) >= 0) return { url: local, kind: "template" };
   try{
     const r = await fetch("/api/short", {
       method: "POST",
@@ -652,6 +680,12 @@ async function buildShareLink(cfg){
     if (r.ok){
       const j = await r.json();
       if (j && j.id) return { url: location.origin + location.pathname + "?k=" + j.id + (APP_MODE === "theme" && THEME && THEME.id ? "&f=" + THEME.id : ""), kind: "short" };
+    }
+    if (r.status === 400){
+      try{
+        const j = await r.json();
+        if (j && j.error === "banned") return { url: "", kind: "banned", field: j.field || "msg" };
+      }catch(e){}
     }
   }catch(e){}
   return { url: local, kind: "local" };
@@ -692,6 +726,58 @@ function clipName(v, fallback, keepList){
   if (keepList && keepList.indexOf(s) >= 0) return s;
   return clip3(s);
 }
+/* =========================================================
+   0.4 违禁词过滤：收信人、落款、祝福语、许愿内容
+   ========================================================= */
+const BANNED_WORDS = [
+  "色情","色情网站","黄色网站","成人网站","裸聊","裸照","裸体","不雅视频","约炮","嫖娼","卖淫","强奸","迷奸","轮奸","猥亵","性侵","幼女","儿童色情","未成年色情","卖淫嫖娼",
+  "杀人","砍人","弑母","虐杀","分尸","绑架","劫持","恐怖袭击","暴恐","恐怖主义","极端主义","自杀","割腕","跳楼","服毒","炸弹","爆炸物","制造炸弹","枪支","弹药","仿真枪","管制刀具",
+  "毒品","吸毒","贩毒","制毒","毒贩","毒枭","冰毒","海洛因","大麻","摇头丸","可卡因","k粉","赌博","赌钱","赌球","赌场","网赌","博彩","六合彩","洗钱",
+  "诈骗","电诈","传销","非法集资","高利贷","套路贷","套现","信用卡套现","假币","假钞","假证","办证","假发票","代开发票","黑客攻击","木马病毒","盗号","钓鱼网站","倒卖个人信息","买卖个人信息","人肉搜索",
+  "代孕","卖肾","卖卵","迷药","催情药","窃听器","针孔摄像头","作弊器","代考","替考","学历造假","办假证","售卖枪支","毒品交易",
+  "傻逼","傻b","傻比","煞笔","操你","草你","cnm","nmsl","去死","贱人","婊子","杂种","狗东西","王八蛋","畜生","畜生不如",
+  "porn","pornhub","fuck","fucking","bitch","shit","nigger","nazi","sex"
+];
+const CHECK_STRIP_RE = /[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff\u3000·.,，。!！?？、;；:："'“”‘’()（）\-_~*]/g;
+const normCheckText = s => String(s || "").normalize("NFKC").toLowerCase().replace(CHECK_STRIP_RE, "");
+const BANNED_NORM = BANNED_WORDS.map(normCheckText).filter(Boolean);
+function bannedHit(text){
+  const t = normCheckText(text);
+  if (!t) return "";
+  for (let i = 0; i < BANNED_NORM.length; i++){
+    if (BANNED_NORM[i] && t.indexOf(BANNED_NORM[i]) >= 0) return BANNED_WORDS[i];
+  }
+  return "";
+}
+function bannedCfgField(cfg){
+  if (!cfg) return "";
+  if (bannedHit(cfg.to)) return "to";
+  if (bannedHit(cfg.msg)) return "msg";
+  if (bannedHit(cfg.from)) return "from";
+  return "";
+}
+function sanitizeCfg(cfg){
+  const out = Object.assign({}, cfg);
+  if (bannedHit(out.to)) out.to = DEFAULTS.to;
+  if (bannedHit(out.msg)) out.msg = DEFAULTS.msg;
+  if (bannedHit(out.from)) out.from = DEFAULTS.from;
+  return out;
+}
+function bannedMessage(field){
+  return field === "to" ? "称呼含有违禁内容，请修改后再生成" : (field === "from" ? "落款含有违禁内容，请修改后再生成" : "祝福语含有违禁内容，请修改后再生成");
+}
+function rejectBanned(field){
+  const msg = bannedMessage(field);
+  const note = document.querySelector("#linkNote");
+  if (note) note.textContent = msg;
+  const map = { to: "#inTo", msg: "#inMsg", from: "#inFrom" };
+  const el = field && map[field] ? document.querySelector(map[field]) : null;
+  if (el && el.focus) { try{ el.focus({ preventScroll: true }); }catch(e){} }
+  toast(msg);
+  haptic(18);
+  return false;
+}
+
 /* =========================================================
    0.5 节日主题系统：日期、主题配置、年度节日列表
    ========================================================= */
@@ -1085,6 +1171,7 @@ function setMetaContent(sel, val){
 }
 function renderConfig(cfg, opts){
   opts = opts || {};
+  cfg = sanitizeCfg(cfg);
   CFG = cfg;
   const th = THEME || FEST_BY_ID.newyear;
   const isNY = th.id === "newyear";
@@ -1115,6 +1202,11 @@ function renderConfig(cfg, opts){
   setMetaContent('meta[itemprop="name"]', title);
   setMetaContent('meta[itemprop="description"]', desc);
   setMetaContent('meta[property="og:site_name"]', `${th.name}贺笺`);
+  if (opts.loading){
+    const el = $("#linkOut"); if (el) el.textContent = "正在生成短链接…";
+    const note = $("#linkNote"); if (note) note.textContent = "正在生成短链接…";
+    return;
+  }
   const link = opts.link || buildLocalLink(cfg);
   const shown = opts.keepUrl ? location.href : link;
   if (!opts.keepUrl){
@@ -4377,15 +4469,22 @@ $("#btnApply").addEventListener("click", async () => {
   const from = clipName($("#inFrom").value, DEFAULTS.from, [CFG.from, DEFAULTS.from]);
   $("#inTo").value = to; $("#inFrom").value = from;
   const cfg = { to, msg, from };
-  renderConfig(cfg, { kind: matchTemplate(msg) >= 0 ? "template" : "local" });
+  const badField = bannedCfgField(cfg);
+  if (badField){ rejectBanned(badField); return; }
+  applying = true;
+  renderConfig(cfg, { loading: true });
   try{ localStorage.setItem("nyf-cfg", JSON.stringify(cfg)); }catch(e){}
   haptic(24);
   if (THEME.scene && THEME.scene.type === "themed") TS.burst(window.innerWidth * 0.5, window.innerHeight * 0.24, 1);
   else FW.pop(window.innerWidth * 0.5, window.innerHeight * 0.28, 0.75);
-  applying = true;
-  toast("正在生成新链接…");
-  const r = await buildShareLink(cfg);
+  toast("正在生成短链接…");
+  let r;
+  try{ r = await buildShareLink(cfg); }catch(e){ r = { url: buildLocalLink(cfg), kind: "local" }; }
   applying = false;
+  if (r.kind === "banned"){
+    const el = $("#linkOut"); if (el) el.textContent = "—";
+    rejectBanned(r.field); return;
+  }
   renderConfig(cfg, { link: r.url, kind: r.kind });
   toast(r.kind === "short" ? "短链接已生成，点「复制」发给 TA" : "新链接已生成，点「复制」发给 TA");
 });
@@ -4394,6 +4493,10 @@ $("#btnCopy").addEventListener("click", async e => {
   e.stopPropagation();
   haptic(8);
   const url = ($("#linkOut") && $("#linkOut").textContent) || location.href;
+  if (applying || !/^https?:\/\//.test(url)){
+    toast("链接还在生成，请稍候再复制");
+    return;
+  }
   try{
     await navigator.clipboard.writeText(url);
     toast("链接已复制，发给 TA 就好");
@@ -4444,6 +4547,12 @@ $("#btnWish").addEventListener("click", e => {
 $("#wishCancel").addEventListener("click", closeAll);
 $("#wishGo").addEventListener("click", () => {
   const text = $("#wishText").value.trim() || "愿来年万事顺遂";
+  if (bannedHit(text)){
+    toast("心愿内容含有违禁内容，请修改后再放飞");
+    const wt = $("#wishText"); if (wt) { try{ wt.focus({ preventScroll: true }); }catch(e){} }
+    haptic(18);
+    return;
+  }
   try{ localStorage.setItem("nyf-wish", text); }catch(err){}
   closeAll();
   const wc = (typeof WISH_CFG !== "undefined" && WISH_CFG[THEME.id]) || null;
@@ -4976,6 +5085,7 @@ function showFestBar(){
   const hub = $("#fbHub"); if (hub) hub.textContent = APP_MODE === "hub" ? "回到今日" : "全年节日";
 }
 function renderHub(){
+  document.title = "新年烟花贺笺 · 全年节日";
   document.body.classList.add("hub-mode");
   const now = new Date(), year = now.getFullYear(), list = festListOfYear(year);
   const today = startOfDay(now);
