@@ -2,4 +2,4 @@
 
 - 主站：https://my521.bot.cd/
 - 亲朋好友版：https://tester.bot.cd/holiday
-- GitHub Pages：https://markwmy.github.io/new-year-fireworks/
+- 亲朋好友版 GitHub Pages：https://markwmy.github.io/new-year-fireworks/
